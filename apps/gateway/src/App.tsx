@@ -60,7 +60,7 @@ export default function App() {
             <DivisionCard
               title="Hardware & Services"
               text="IT services, servers, memory, storage and networking parts. Specs and quotes in 24 hours."
-              href={import.meta.env.VITE_HARDWARE_URL}
+              href={import.meta.env.VITE_HARDWARE_URL || "/hardware/"}
               variants={rise}
               surface="bg-white"
               backdrop={<CircuitTraces className="h-full w-full" />}
@@ -69,7 +69,7 @@ export default function App() {
             <DivisionCard
               title="Software"
               text="Software and technology solutions for your business."
-              href={import.meta.env.VITE_SERVICES_URL}
+              href={import.meta.env.VITE_SERVICES_URL || "/software/"}
               variants={rise}
               surface="bg-white"
               backdrop={

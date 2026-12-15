@@ -7,6 +7,7 @@ import { useActiveSection } from '../../hooks/useActiveSection'
 import { navLinks } from '../../data/site'
 import { scrollToId } from '../../lib/scroll'
 import { Logo } from '../ui/Logo'
+import { SOFTWARE_URL } from '../../lib/links'
 import { EASE_OUT } from '../../lib/motion'
 import { cn } from '../../lib/utils'
 
@@ -65,7 +66,7 @@ export function MobileMenu() {
               </motion.li>
             ))}
             <motion.li variants={item} className="border-b border-line">
-              <a href={import.meta.env.VITE_SERVICES_URL} onClick={close} className="flex min-h-[64px] items-center text-[32px] font-extrabold tracking-tight">
+              <a href={SOFTWARE_URL} onClick={close} className="flex min-h-[64px] items-center text-[32px] font-extrabold tracking-tight">
                 Software
               </a>
             </motion.li>

@@ -1,0 +1,12 @@
+{
+  "name": "cyberlink-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Gateway, hardware and software sites served from one domain.",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

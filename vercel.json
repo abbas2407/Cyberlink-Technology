@@ -1,0 +1,9 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "installCommand": "echo skip",
+  "rewrites": [
+    { "source": "/software/:path*", "destination": "/software/index.html" },
+    { "source": "/hardware/:path*", "destination": "/hardware/index.html" }
+  ]
+}

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion, useMotionValueEvent, useScroll, useSpring } from 'framer-motion'
 import { Menu } from 'lucide-react'
 import { Logo } from '../ui/Logo'
+import { SOFTWARE_URL } from '../../lib/links'
 import { Magnetic } from '../ui/Magnetic'
 import { navLinks } from '../../data/site'
 import { openQuote, useUi } from '../../lib/ui'
@@ -69,7 +70,7 @@ export function Header() {
                   </li>
                 ))}
                 <li>
-                  <a href={import.meta.env.VITE_SERVICES_URL} className="link-draw py-2 text-[16px] text-ink">
+                  <a href={SOFTWARE_URL} className="link-draw py-2 text-[16px] text-ink">
                     Software
                   </a>
                 </li>

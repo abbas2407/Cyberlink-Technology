@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 import cyberlinkLogo from '../images/cyberlink-logo.png';
+import { GATEWAY_URL, HARDWARE_URL } from '../data/links';
 
 interface NavLink {
   label: string;
@@ -12,7 +13,7 @@ const NAV_LINKS: NavLink[] = [
   { label: 'Who We Are',          href: '#about' },
   { label: 'Software',            href: '#softwares' },
   { label: 'Contact',    href: '#contact' },
-  { label: 'Hardware & Services', href: import.meta.env.VITE_HARDWARE_URL },
+  { label: 'Hardware & Services', href: HARDWARE_URL },
 ];
 
 export default function Nav() {
@@ -79,7 +80,7 @@ export default function Nav() {
         }}>
 
           <a
-            href={import.meta.env.VITE_GATEWAY_URL}
+            href={GATEWAY_URL}
             aria-label="Cyberlink Technology, choose a division"
             style={{ textDecoration: 'none', marginRight: '40px', flexShrink: 0 }}
           >

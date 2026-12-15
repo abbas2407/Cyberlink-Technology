@@ -16,13 +16,22 @@ import AgentProPage from './app/products/agentpro/page';
 import { InView } from './components/InView';
 import { TECH_STACK } from './data/software';
 
+// The app is served from a sub-path in production (`/software/`), at the root in dev.
+// (vite-plugin-singlefile forces BASE_URL to './', so the path is set here.)
+const BASE = import.meta.env.PROD ? '/software' : '';
+/** Pathname relative to the app base, without a trailing slash (home is '/'). */
+const routeOf = (pathname: string) => {
+  const rel = BASE && pathname.startsWith(BASE) ? pathname.slice(BASE.length) : pathname;
+  return rel.replace(/\/+$/, '') || '/';
+};
+
 export default function App() {
-  const [currentPath, setCurrentPath] = useState(window.location.pathname);
+  const [currentPath, setCurrentPath] = useState(routeOf(window.location.pathname));
 
   // Sync state with popstate event (back/forward browser buttons)
   useEffect(() => {
     const handlePopState = () => {
-      setCurrentPath(window.location.pathname);
+      setCurrentPath(routeOf(window.location.pathname));
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -39,11 +48,11 @@ export default function App() {
 
         if (!href) return;
 
-        // Absolute local routes (e.g. /products/fieldpulse)
-        if (href.startsWith('/') && !href.startsWith('//')) {
+        // In-app routes (e.g. /products/fieldpulse). Other absolute links, such as the gateway, load normally.
+        if (href.startsWith('/products/')) {
           e.preventDefault();
-          window.history.pushState({}, '', href);
-          setCurrentPath(href);
+          window.history.pushState({}, '', BASE + href);
+          setCurrentPath(routeOf(href));
           window.scrollTo(0, 0);
           return;
         }
@@ -55,7 +64,7 @@ export default function App() {
 
           if (currentPath !== '/') {
             // Navigate home first, then scroll after the home page renders
-            window.history.pushState({}, '', '/');
+            window.history.pushState({}, '', BASE + '/');
             setCurrentPath('/');
             window.scrollTo(0, 0);
             setTimeout(() => {

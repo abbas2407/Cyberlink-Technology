@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Reveal } from '../ui/Reveal'
 import { SplitText } from '../ui/SplitText'
 import { openQuote } from '../../lib/ui'
+import { asset } from '../../lib/asset'
 
 /** Quote form category + product name each card pre-fills. */
 const PRODUCTS = [
@@ -17,7 +18,7 @@ function ProductCard({ p, idx }: { p: (typeof PRODUCTS)[number]; idx: number }) 
       {/* Photo */}
       <div className="infra-card-image">
         <img
-          src={p.image}
+          src={asset(p.image)}
           alt={p.title}
           loading="lazy"
           onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none' }}

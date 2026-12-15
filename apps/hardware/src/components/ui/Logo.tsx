@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { asset } from '../../lib/asset'
+import { GATEWAY_URL } from '../../lib/links'
 
 interface LogoProps {
   /** White version for dark surfaces. */
@@ -28,7 +30,7 @@ export function Logo({ light = false, height = 36, link = true, className }: Log
     </svg>
   ) : (
     <img
-      src="/logo.png"
+      src={asset("/logo.png")}
       alt="Cyberlink Technology"
       height={height}
       width={Math.round(height * 4.37)}
@@ -41,7 +43,7 @@ export function Logo({ light = false, height = 36, link = true, className }: Log
 
   if (!link) return <span className={className}>{mark}</span>
   return (
-    <a href={import.meta.env.VITE_GATEWAY_URL} aria-label="Cyberlink Technology, choose a division" className={className} style={{ display: 'inline-block' }}>
+    <a href={GATEWAY_URL} aria-label="Cyberlink Technology, choose a division" className={className} style={{ display: 'inline-block' }}>
       {mark}
     </a>
   )

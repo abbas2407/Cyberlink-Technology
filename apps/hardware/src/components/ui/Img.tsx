@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import type { ArtKind } from '../../data/types'
 import { HardwareArt } from './HardwareArt'
 import { cn } from '../../lib/utils'
+import { asset } from '../../lib/asset'
 
 interface ImgProps {
   src?: string
@@ -34,7 +35,7 @@ export function Img({ src, alt, art = 'server', fallback, width, height, eager, 
       )}
       {src && state !== 'failed' && (
         <motion.img
-          src={src}
+          src={asset(src)}
           alt={alt}
           width={width}
           height={height}
