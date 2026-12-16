@@ -12,7 +12,7 @@ export default function WhatsAppButton() {
 
   return (
     <div
-      className="whatsapp-float-wrap"
+      className="whatsapp-float-wrap push-fixed"
       style={{
         position: 'fixed',
         bottom: 'calc(var(--safe-bottom, 0px) + 20px)',
@@ -23,7 +23,7 @@ export default function WhatsAppButton() {
         gap: '10px',
         opacity: vis ? 1 : 0,
         transform: vis ? 'scale(1) translateY(0)' : 'scale(0.8) translateY(14px)',
-        transition: 'opacity 0.4s ease, transform 0.4s ease',
+        transition: 'opacity 0.4s ease, transform 0.4s ease, translate 0.6s cubic-bezier(0.16, 1, 0.3, 1)',
       }}
     >
       {/* Label tooltip (desktop only) */}

@@ -128,3 +128,15 @@ img { max-width: 100%; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 @media (pointer: fine) { html.cursor-on, html.cursor-on * { cursor: none !important; } }
+
+/* Push-down drawer: the page slides down to reveal the menu underneath it. `translate` leaves framer-motion transforms alone. */
+.push-page { position: relative; z-index: 1; background: var(--bg); }
+.push-page, .push-fixed { transition: translate .6s cubic-bezier(.16,1,.3,1); }
+html.drawer-active { overflow: hidden; scrollbar-gutter: stable; }
+/* body overflow-x: hidden would turn body into a scroll box here and unstick the header. */
+html.drawer-active body { overflow-x: clip; }
+html.drawer-active .push-page { clip-path: inset(var(--drawer-clip) 0 0 0); }
+html.drawer-open .push-page, html.drawer-open .push-fixed { translate: 0 var(--drawer-y); }
+/* Hidden (and not focusable) once the page has closed over it. */
+.push-drawer { visibility: visible; }
+.push-drawer-closed { visibility: hidden; transition: visibility 0s linear .6s; }

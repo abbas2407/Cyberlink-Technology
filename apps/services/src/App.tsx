@@ -48,12 +48,18 @@ export default function App() {
 
         if (!href) return;
 
+        // If the menu drawer is open, let it close before moving, so scroll positions are right.
+        const later = (fn: () => void) =>
+          document.documentElement.classList.contains('drawer-active') ? window.setTimeout(fn, 650) : fn();
+
         // In-app routes (e.g. /products/fieldpulse). Other absolute links, such as the gateway, load normally.
         if (href.startsWith('/products/')) {
           e.preventDefault();
-          window.history.pushState({}, '', BASE + href);
-          setCurrentPath(routeOf(href));
-          window.scrollTo(0, 0);
+          later(() => {
+            window.history.pushState({}, '', BASE + href);
+            setCurrentPath(routeOf(href));
+            window.scrollTo(0, 0);
+          });
           return;
         }
 
@@ -62,6 +68,7 @@ export default function App() {
           e.preventDefault();
           const id = href.slice(1);
 
+          later(() => {
           if (currentPath !== '/') {
             // Navigate home first, then scroll after the home page renders
             window.history.pushState({}, '', BASE + '/');
@@ -76,6 +83,7 @@ export default function App() {
             const el = document.getElementById(id);
             if (el) el.scrollIntoView({ behavior: 'smooth' });
           }
+          });
           return;
         }
 
@@ -98,6 +106,8 @@ export default function App() {
   return (
     <>
       <Nav />
+      <WhatsAppButton />
+      <div className="push-page" data-drawer-inert>
       {isFieldPulse ? (
         <main>
           <FieldPulsePage />
@@ -177,8 +187,8 @@ export default function App() {
           <ContactForm />
         </main>
       )}
-      <WhatsAppButton />
       <Footer />
+      </div>
     </>
   );
 }

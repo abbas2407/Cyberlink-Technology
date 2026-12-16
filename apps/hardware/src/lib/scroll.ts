@@ -1,6 +1,14 @@
 import { lenisRef } from '../hooks/useLenis'
+import { useUi } from './ui'
 
 const HEADER_OFFSET = 76
+
+/** Like scrollToId, but lets the menu drawer close first so the target position is right. */
+export function goToSection(id: string) {
+  if (!useUi.getState().menuOpen) return scrollToId(id)
+  useUi.getState().setMenuOpen(false)
+  setTimeout(() => scrollToId(id), 650)
+}
 
 /** Smooth-scrolls to a section id (Lenis when active), accounting for the sticky header. */
 export function scrollToId(id: string) {

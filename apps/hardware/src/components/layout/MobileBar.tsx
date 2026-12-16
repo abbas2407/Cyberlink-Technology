@@ -11,7 +11,7 @@ const base = 'relative flex min-h-[56px] flex-1 flex-col items-center justify-ce
 export function MobileBar() {
   const active = useActiveSection()
   return (
-    <nav aria-label="Quick actions" className="fixed inset-x-0 bottom-0 z-[70] flex border-t border-line bg-white/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden">
+    <nav aria-label="Quick actions" className="push-fixed fixed inset-x-0 bottom-0 z-[70] flex border-t border-line bg-white/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden">
       <button type="button" onClick={() => scrollToId('hero')} className={cn(base, active === 'hero' && 'text-brand')}>
         <Home size={22} aria-hidden="true" />
         Home

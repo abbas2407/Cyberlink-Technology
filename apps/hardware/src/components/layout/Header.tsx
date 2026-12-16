@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { motion, useMotionValueEvent, useScroll, useSpring } from 'framer-motion'
-import { Menu } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { Logo } from '../ui/Logo'
 import { SOFTWARE_URL } from '../../lib/links'
 import { Magnetic } from '../ui/Magnetic'
 import { navLinks } from '../../data/site'
 import { openQuote, useUi } from '../../lib/ui'
-import { scrollToId } from '../../lib/scroll'
+import { goToSection } from '../../lib/scroll'
 import { useActiveSection } from '../../hooks/useActiveSection'
 import { cn } from '../../lib/utils'
 
@@ -27,6 +27,7 @@ export function Header() {
   const [hidden, setHidden] = useState(false)
   const active = useActiveSection()
   const setMenuOpen = useUi((s) => s.setMenuOpen)
+  const menuOpen = useUi((s) => s.menuOpen)
 
   useMotionValueEvent(scrollY, 'change', (v) => {
     const prev = scrollY.getPrevious() ?? 0
@@ -38,8 +39,9 @@ export function Header() {
     <>
       <TopBar />
       <motion.header
+        data-drawer-header
         className="sticky top-0 z-[60]"
-        animate={{ y: hidden ? '-100%' : '0%' }}
+        animate={{ y: hidden && !menuOpen ? '-100%' : '0%' }}
         transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
       >
         <div
@@ -61,7 +63,7 @@ export function Header() {
                       aria-current={active === l.id ? 'location' : undefined}
                       onClick={(e) => {
                         e.preventDefault()
-                        scrollToId(l.id)
+                        goToSection(l.id)
                       }}
                       className={cn('link-draw py-2 text-[16px]', active === l.id ? 'text-brand' : 'text-ink')}
                     >
@@ -84,8 +86,16 @@ export function Header() {
                   <span className="hidden sm:inline">Request a Quote</span>
                 </button>
               </Magnetic>
-              <button type="button" aria-label="Open menu" onClick={() => setMenuOpen(true)} className="inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-surface lg:hidden">
-                <Menu size={24} aria-hidden="true" />
+              <button
+                type="button"
+                data-drawer-toggle
+                aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+                aria-expanded={menuOpen}
+                aria-controls="site-drawer"
+                onClick={() => setMenuOpen(!menuOpen)}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-surface"
+              >
+                {menuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
               </button>
             </div>
           </div>

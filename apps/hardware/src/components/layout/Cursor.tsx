@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { motion, useMotionValue, useSpring } from 'framer-motion'
 import { useRichMotion } from '../../hooks/useEnv'
+import { useUi } from '../../lib/ui'
 
 /** Dot plus trailing ring. Ring grows and shows a label over [data-cursor] targets. Fine pointers only. */
 export function Cursor() {
@@ -12,10 +13,16 @@ export function Cursor() {
   const [label, setLabel] = useState<string | null>(null)
   const [hot, setHot] = useState(false)
   const [visible, setVisible] = useState(false)
+  // Popups (quote form, component details) use the normal system cursor, so text fields show the I-beam and caret.
+  const popup = useUi((s) => s.quoteOpen || s.drawerId !== null)
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('cursor-on', rich && !popup)
+    return () => document.documentElement.classList.remove('cursor-on')
+  }, [rich, popup])
 
   useEffect(() => {
     if (!rich) return
-    document.documentElement.classList.add('cursor-on')
     const move = (e: MouseEvent) => {
       x.set(e.clientX)
       y.set(e.clientY)
@@ -32,14 +39,13 @@ export function Cursor() {
     window.addEventListener('mouseover', over, { passive: true })
     document.addEventListener('mouseleave', leave)
     return () => {
-      document.documentElement.classList.remove('cursor-on')
       window.removeEventListener('mousemove', move)
       window.removeEventListener('mouseover', over)
       document.removeEventListener('mouseleave', leave)
     }
   }, [rich, x, y])
 
-  if (!rich) return null
+  if (!rich || popup) return null
   const big = Boolean(label)
 
   return (

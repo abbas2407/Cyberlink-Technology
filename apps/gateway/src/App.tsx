@@ -7,6 +7,10 @@ import { SplitText } from './components/SplitText'
 import { useReducedMotion } from './hooks/useEnv'
 import { EASE_IN_OUT, EASE_OUT } from './lib/motion'
 
+/** Card gradient shared by both divisions. */
+const TINT =
+  'block h-full w-full bg-[radial-gradient(70%_60%_at_85%_0%,rgba(56,48,231,0.18),transparent_70%),radial-gradient(60%_55%_at_0%_75%,rgba(56,48,231,0.10),transparent_70%),linear-gradient(160deg,#ffffff_0%,var(--brand-tint)_100%)]'
+
 export default function App() {
   const reduced = useReducedMotion()
   const [veiled, setVeiled] = useState(true)
@@ -63,7 +67,11 @@ export default function App() {
               href={import.meta.env.VITE_HARDWARE_URL || "/hardware/"}
               variants={rise}
               surface="bg-white"
-              backdrop={<CircuitTraces className="h-full w-full" />}
+              backdrop={
+                <span className={TINT}>
+                  <CircuitTraces className="h-full w-full" />
+                </span>
+              }
               art={<ServerStack className="block h-auto w-full" />}
             />
             <DivisionCard
@@ -72,9 +80,7 @@ export default function App() {
               href={import.meta.env.VITE_SERVICES_URL || "/software/"}
               variants={rise}
               surface="bg-white"
-              backdrop={
-                <span className="block h-full w-full bg-[radial-gradient(70%_60%_at_85%_0%,rgba(56,48,231,0.18),transparent_70%),radial-gradient(60%_55%_at_0%_75%,rgba(56,48,231,0.10),transparent_70%),linear-gradient(160deg,#ffffff_0%,var(--brand-tint)_100%)]" />
-              }
+              backdrop={<span className={TINT} />}
               art={<NodeGraph className="block h-auto w-full" />}
             />
           </motion.ul>

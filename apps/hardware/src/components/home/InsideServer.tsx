@@ -35,7 +35,7 @@ function Stage({ className }: { className?: string }) {
   )
 }
 
-function Detail({ h, index, total, showCta }: { h: Hotspot | null; index: number; total: number; showCta: boolean }) {
+function Detail({ h, index, total }: { h: Hotspot | null; index: number; total: number }) {
   return (
     <div
       id="server-detail"
@@ -80,15 +80,6 @@ function Detail({ h, index, total, showCta }: { h: Hotspot | null; index: number
             <p className="text-[14px] font-bold tracking-widest text-[#a9a5ff]">0 / {total}</p>
             <h3 className="mt-2 text-[28px] font-extrabold leading-tight text-white">Scroll to open it up</h3>
             <p className="mt-3 text-[17px] leading-relaxed text-white/75">Five parts. Each one on the shelf, tested, ready to ship.</p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-      <AnimatePresence>
-        {showCta && (
-          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.5, ease: EASE_OUT }} className="mt-6">
-            <button type="button" onClick={() => openQuote()} className="btn btn-white btn-sm">
-              Request a Quote <ArrowRight size={16} aria-hidden="true" />
-            </button>
           </motion.div>
         )}
       </AnimatePresence>
@@ -233,7 +224,7 @@ function DesktopStage({ pinned }: { pinned: boolean }) {
         </motion.div>
 
         <div ref={panelRef}>
-          <Detail h={active >= 0 ? hotspots[active] : null} index={Math.max(active, 0)} total={hotspots.length} showCta={finished} />
+          <Detail h={active >= 0 ? hotspots[active] : null} index={Math.max(active, 0)} total={hotspots.length} />
         </div>
 
         {line && (
@@ -337,7 +328,6 @@ function MobileCarousel() {
             </button>
           ))}
         </div>
-        <button type="button" onClick={() => openQuote()} className="btn btn-white btn-sm">Request a Quote <ArrowRight size={16} aria-hidden="true" /></button>
       </div>
     </section>
   )
