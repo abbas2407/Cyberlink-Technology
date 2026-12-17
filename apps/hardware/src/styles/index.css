@@ -140,3 +140,24 @@ html.drawer-open .push-page, html.drawer-open .push-fixed { translate: 0 var(--d
 /* Hidden (and not focusable) once the page has closed over it. */
 .push-drawer { visibility: visible; }
 .push-drawer-closed { visibility: hidden; transition: visibility 0s linear .6s; }
+
+/* Page reveal: the old page slides up and out while the new one opens from a small box. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition { background: #0b0d14; }
+  ::view-transition-group(root) { animation-duration: 0.9s; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.9s;
+    animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+    animation-fill-mode: both;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-old(root) { animation-name: reveal-out; }
+  ::view-transition-new(root) { animation-name: reveal-in; }
+}
+@keyframes reveal-out { to { transform: translateY(-100%); filter: brightness(0.6); } }
+@keyframes reveal-in {
+  from { clip-path: inset(40% 42% 40% 42% round 18px); }
+  to { clip-path: inset(0 0 0 0 round 0); }
+}

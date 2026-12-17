@@ -1,4 +1,5 @@
 "use client";
+import { LiquidButton } from '../../../components/LiquidButton';
 
 import { useState, useCallback } from 'react';
 
@@ -167,27 +168,18 @@ export default function FieldPulsePage() {
 
             {/* Live Web App Badge */}
             <div style={{ marginBottom: '28px', display: 'flex', justifyContent: 'center', gap: '10px' }}>
-              <a
+              <LiquidButton
                 href="https://fp.cyberlink.co.in/"
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  background: '#4f46e5',
-                  color: '#ffffff',
-                  padding: '7px 16px',
-                  borderRadius: '9999px',
-                  fontSize: '12.5px',
-                  fontWeight: 600,
-                  textDecoration: 'none',
-                  boxShadow: '0 2px 10px rgba(79, 70, 229, 0.28)',
-                }}
+                variant="custom"
+                size="sm"
+                dir="up-right"
+                className="lq-pill"
+                style={{ '--lq-bg': '#4f46e5', '--lq-fg': '#fff', '--lq-fg-hover': '#fff', '--lq-liquid': '#1e1b4b', '--lq-arrow': '#fff', fontSize: '13px', boxShadow: '0 2px 10px rgba(15,23,42,0.18)' } as React.CSSProperties}
               >
-                <span>Visit Live App: fp.cyberlink.co.in</span>
-                <span>↗</span>
-              </a>
+                Open the live app · fp.cyberlink.co.in
+              </LiquidButton>
             </div>
 
             {/* Carousel Tab Switcher */}

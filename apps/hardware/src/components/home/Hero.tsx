@@ -1,12 +1,12 @@
 import { useRef, useState } from 'react'
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
 import { SplitText } from '../ui/SplitText'
 import { Magnetic } from '../ui/Magnetic'
 import { Img } from '../ui/Img'
 import { HeroServerArt } from '../ui/ServerArt'
 import { seen } from '../layout/Preloader'
 import { openQuote } from '../../lib/ui'
+import { LiquidButton } from '../ui/LiquidButton'
 import { scrollToId } from '../../lib/scroll'
 import { useReducedMotion, useRichMotion } from '../../hooks/useEnv'
 import { EASE_OUT } from '../../lib/motion'
@@ -93,20 +93,21 @@ export function Hero() {
           </motion.p>
           <motion.div className="mt-9 flex flex-wrap items-center gap-4" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: base + 0.7, duration: 0.8, ease: EASE_OUT }}>
             <Magnetic>
-              <a
+              <LiquidButton
                 href="#components"
-                className="btn btn-primary"
+                variant="primary"
+                dir="down"
                 onClick={(e) => {
                   e.preventDefault()
                   scrollToId('components')
                 }}
               >
-                Explore Components <ArrowRight size={18} aria-hidden="true" />
-              </a>
+                Explore components
+              </LiquidButton>
             </Magnetic>
-            <button type="button" className="btn btn-outline" onClick={() => openQuote()}>
-              Request a Quote
-            </button>
+            <LiquidButton variant="outline" onClick={() => openQuote()}>
+              Get a quote
+            </LiquidButton>
           </motion.div>
           <motion.p className="small mt-6 text-muted" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: base + 0.95, duration: 0.8 }}>
             90-day warranty · GST invoice · Quote in 24 hours
@@ -115,7 +116,7 @@ export function Hero() {
 
         <div className="order-1 lg:order-2 lg:col-span-7 lg:-mr-24 xl:-mr-32">
           <motion.div style={{ y: parallax }}>
-            <motion.div style={rich ? { rotateX: rotX, rotateY: rotY, transformPerspective: 1100 } : undefined}>
+            <motion.div className="relative lg:static" style={rich ? { rotateX: rotX, rotateY: rotY, transformPerspective: 1100 } : undefined}>
               <motion.div
                 ref={photoRef}
                 {...reveal}
@@ -137,9 +138,6 @@ export function Hero() {
                 />
               </motion.div>
 
-              <Chip className="left-4 top-5 sm:left-8 sm:top-8" delay={base + 1.1} phase={0}>
-                <span className="h-2 w-2 rounded-full bg-success" /> ECC DDR4 · 32GB · In stock
-              </Chip>
               <Chip className="bottom-5 left-4 sm:bottom-8 sm:left-12" delay={base + 1.3} phase={3}>
                 <span className="h-2 w-2 rounded-full bg-brand" /> Ships today from Hyderabad
               </Chip>

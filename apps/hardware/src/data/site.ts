@@ -3,6 +3,7 @@ import type { Hotspot } from './types'
 export const WHATSAPP_NUMBER = '919391440440'
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`
 export const PHONE = '+91 93914 40440'
+export const PHONE_ALT = '+91 93964 40440'
 export const EMAILS = ['ali@serverparts.in', 'sales@cyberlinktechno.com']
 export const QUOTE_EMAIL = 'sales@cyberlinktechno.com'
 export const ADDRESS = '411 Panchsheela Towers, Parklane, Hyderabad 500003'

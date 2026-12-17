@@ -1,6 +1,6 @@
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { Logo } from '../ui/Logo'
-import { ADDRESS, EMAILS, PHONE } from '../../data/site'
+import { ADDRESS, EMAILS, PHONE, PHONE_ALT } from '../../data/site'
 import { FOOTER_CATEGORIES } from '../../data/quote'
 import { openQuote } from '../../lib/ui'
 import { scrollToId } from '../../lib/scroll'
@@ -54,6 +54,7 @@ export function Footer() {
             <h2 className="text-[16px] font-bold text-white">Contact</h2>
             <ul className="mt-3 space-y-3 text-[16px] text-white/75">
               <li className="flex gap-3"><Phone size={18} aria-hidden="true" className="mt-1.5 shrink-0" /><a href="tel:+919391440440" className="hover:text-white">{PHONE}</a></li>
+              <li className="flex gap-3"><Phone size={18} aria-hidden="true" className="mt-1.5 shrink-0" /><a href="tel:+919396440440" className="hover:text-white">{PHONE_ALT}</a></li>
               {EMAILS.map((e) => (
                 <li key={e} className="flex gap-3"><Mail size={18} aria-hidden="true" className="mt-1.5 shrink-0" /><a href={`mailto:${e}`} className="break-all hover:text-white">{e}</a></li>
               ))}

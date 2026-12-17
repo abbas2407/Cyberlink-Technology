@@ -1,4 +1,5 @@
 "use client";
+import { LiquidButton } from '../../../components/LiquidButton';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 
@@ -375,27 +376,18 @@ export default function AgentProPage() {
 
             {/* Live Web App Badge */}
             <div style={{ marginBottom: '24px', display: 'flex', justifyContent: 'center', gap: '10px' }}>
-              <a
+              <LiquidButton
                 href="https://agent.cyberlink.co.in/"
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  background: '#7c3aed',
-                  color: '#ffffff',
-                  padding: '7px 16px',
-                  borderRadius: '9999px',
-                  fontSize: '12.5px',
-                  fontWeight: 600,
-                  textDecoration: 'none',
-                  boxShadow: '0 2px 10px rgba(124, 58, 237, 0.28)',
-                }}
+                variant="custom"
+                size="sm"
+                dir="up-right"
+                className="lq-pill"
+                style={{ '--lq-bg': '#7c3aed', '--lq-fg': '#fff', '--lq-fg-hover': '#fff', '--lq-liquid': '#2e1065', '--lq-arrow': '#fff', fontSize: '13px', boxShadow: '0 2px 10px rgba(15,23,42,0.18)' } as React.CSSProperties}
               >
-                <span>Visit Live App: agent.cyberlink.co.in</span>
-                <span>↗</span>
-              </a>
+                Open the live app · agent.cyberlink.co.in
+              </LiquidButton>
             </div>
           </header>
 

@@ -15,6 +15,7 @@ import { ClosingBand } from './components/home/ClosingBand'
 import { ComponentDrawer } from './components/components/ComponentDrawer'
 import { QuoteModal } from './components/quote/QuoteModal'
 import { useLenis } from './hooks/useLenis'
+import { LiquidDefs } from './components/ui/LiquidButton'
 
 export default function App() {
   useLenis()
@@ -22,6 +23,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <a href="#main" className="fixed left-4 top-4 z-[600] -translate-y-24 rounded-full bg-brand px-5 py-3 font-bold text-white focus:translate-y-0">Skip to content</a>
+      <LiquidDefs />
       <Preloader />
       <Cursor />
       <MobileMenu />

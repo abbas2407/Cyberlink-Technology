@@ -6,6 +6,7 @@ import { useUi, openQuote } from '../../lib/ui'
 import { useOverlay } from '../../hooks/useOverlay'
 import { useMd } from '../../hooks/useEnv'
 import { Img } from '../ui/Img'
+import { LiquidButton } from '../ui/LiquidButton'
 import { EASE_OUT } from '../../lib/motion'
 import { cn } from '../../lib/utils'
 
@@ -140,9 +141,9 @@ export function ComponentDrawer() {
               <button type="button" onClick={() => go(1)} aria-label="Next component" className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/25 transition-colors hover:bg-white/10">
                 <ChevronRight size={22} aria-hidden="true" />
               </button>
-              <button type="button" onClick={() => quote({ category: comp.categoryValue })} className="btn btn-white btn-sm ml-auto">
-                Request quote
-              </button>
+              <LiquidButton variant="white" size="sm" className="ml-auto" onClick={() => quote({ category: comp.categoryValue })}>
+                Quote this component
+              </LiquidButton>
             </div>
           </motion.aside>
         </motion.div>

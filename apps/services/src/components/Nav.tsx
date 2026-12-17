@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import cyberlinkLogo from '../images/cyberlink-logo.png';
 import { GATEWAY_URL, HARDWARE_URL } from '../data/links';
 import { usePushDrawer } from './usePushDrawer';
+import { LiquidButton } from './LiquidButton';
 
 interface NavLink {
   label: string;
@@ -315,44 +316,17 @@ export default function Nav() {
           {/* ── Right side — replaced phone + quote ── */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }} className="nav-right">
 
-            {/* Phone number display */}
-            <span style={{
-              fontFamily: 'var(--font)',
-              fontSize: '14px',
-              fontWeight: 500,
-              color: 'var(--text-secondary)',
-            }}>
-              +91 93914 40440
-            </span>
-
             {/* Connect CTA */}
-            <motion.a
+            <LiquidButton
               href="https://wa.me/919391440440?text=Hello!%20I%20visited%20your%20Cyberlink%20website%20and%20want%20to%20know%20more%20about%20your%20software."
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-primary btn-sm"
-              whileHover="hover"
-              whileTap={{ scale: 0.98 }}
-              transition={{ duration: 0.2, ease: 'easeOut' }}
-              style={{
-                background: 'var(--text-primary)',
-                boxShadow: 'var(--shadow-xs)',
-                letterSpacing: '-0.01em',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-              }}
+              variant="dark"
+              size="sm"
+              dir="up-right"
             >
-              <span>Connect</span>
-              <motion.span
-                variants={{
-                  hover: { x: 5 }
-                }}
-                transition={{ duration: 0.2, ease: 'easeOut' }}
-              >
-                →
-              </motion.span>
-            </motion.a>
+              Let's talk
+            </LiquidButton>
           </div>
 
           {/* ── Menu toggle (all screen sizes) ── */}
@@ -403,6 +377,9 @@ export default function Nav() {
         /* Narrow desktop: tighten links so the sixth one fits on one line. */
         @media (min-width: 961px) and (max-width: 1060px) {
           .nav-links > a { padding: 0 10px !important; }
+        }
+        @media (min-width: 961px) {
+          .nav-hamburger { display: none !important; }
         }
         @media (max-width: 960px) {
           .nav-links   { display: none !important; }

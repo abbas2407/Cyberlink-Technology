@@ -48,6 +48,18 @@ export default function Footer() {
           className="footer-nav"
           style={{ display: 'flex', alignItems: 'center', gap: '20px', flexWrap: 'wrap' }}
         >
+          <a
+            href="tel:+919396440440"
+            style={{
+              fontFamily: 'var(--font)',
+              fontSize: '14px',
+              color: 'var(--footer-text)',
+              textDecoration: 'none',
+              padding: '12px 0',
+            }}
+          >
+            +91 93964 40440
+          </a>
           {['Privacy Policy', 'Terms of Service', 'FAQ', 'Support'].map(link => (
             <a
               key={link}

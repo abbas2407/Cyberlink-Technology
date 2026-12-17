@@ -3,9 +3,8 @@ import { motion, useMotionValueEvent, useScroll, useSpring } from 'framer-motion
 import { Menu, X } from 'lucide-react'
 import { Logo } from '../ui/Logo'
 import { SOFTWARE_URL } from '../../lib/links'
-import { Magnetic } from '../ui/Magnetic'
 import { navLinks } from '../../data/site'
-import { openQuote, useUi } from '../../lib/ui'
+import { useUi } from '../../lib/ui'
 import { goToSection } from '../../lib/scroll'
 import { useActiveSection } from '../../hooks/useActiveSection'
 import { cn } from '../../lib/utils'
@@ -80,12 +79,6 @@ export function Header() {
             </nav>
 
             <div className="flex items-center gap-2">
-              <Magnetic>
-                <button type="button" className="btn btn-primary btn-sm" onClick={() => openQuote()}>
-                  <span className="sm:hidden">Get a Quote</span>
-                  <span className="hidden sm:inline">Request a Quote</span>
-                </button>
-              </Magnetic>
               <button
                 type="button"
                 data-drawer-toggle
@@ -93,7 +86,7 @@ export function Header() {
                 aria-expanded={menuOpen}
                 aria-controls="site-drawer"
                 onClick={() => setMenuOpen(!menuOpen)}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-surface"
+                className="inline-flex h-11 w-11 items-center lg:hidden justify-center rounded-full transition-colors hover:bg-surface"
               >
                 {menuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
               </button>

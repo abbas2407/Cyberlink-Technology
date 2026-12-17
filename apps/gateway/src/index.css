@@ -39,3 +39,24 @@ body {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 @media (pointer: fine) { html.cursor-on, html.cursor-on * { cursor: none !important; } }
+
+/* Page reveal: the old page slides up and out while the new one opens from a small box. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition { background: #0b0d14; }
+  ::view-transition-group(root) { animation-duration: 0.9s; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.9s;
+    animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+    animation-fill-mode: both;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-old(root) { animation-name: reveal-out; }
+  ::view-transition-new(root) { animation-name: reveal-in; }
+}
+@keyframes reveal-out { to { transform: translateY(-100%); filter: brightness(0.6); } }
+@keyframes reveal-in {
+  from { clip-path: inset(40% 42% 40% 42% round 18px); }
+  to { clip-path: inset(0 0 0 0 round 0); }
+}

@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 
 import cyberlinkLogo from '../images/cyberlink-logo.png';
+import { LiquidButton } from './LiquidButton';
 
 /* ── SVG Icons ── */
 const PhoneIcon = () => (
@@ -25,12 +26,6 @@ const MapPinIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
     <circle cx="12" cy="10" r="3"/>
-  </svg>
-);
-const SendIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <line x1="22" y1="2" x2="11" y2="13"/>
-    <polygon points="22 2 15 22 11 13 2 9 22 2"/>
   </svg>
 );
 const ShieldIcon = () => (
@@ -491,86 +486,35 @@ export default function ContactForm() {
                 </div>
               </div>
 
-              <motion.button
+              <LiquidButton
                 type="submit"
+                block
+                variant="custom"
                 disabled={!robot || sending}
-                whileHover={robot && !sending && !sent ? { scale: 1.02 } : {}}
-                whileTap={robot && !sending && !sent ? { scale: 0.98 } : {}}
-                transition={{ duration: 0.2 }}
                 style={{
-                  width: '100%', height: '52px',
-                  background: robot ? (sent ? '#1a7f4a' : 'var(--blue)') : 'var(--surface-mid)',
-                  color: robot ? '#fff' : 'var(--text-muted)',
-                  border: 'none', borderRadius: 'var(--r)',
-                  fontFamily: 'var(--font)', fontSize: '15px', fontWeight: 600,
-                  cursor: robot ? 'pointer' : 'not-allowed',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px',
-                  transition: 'background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease',
-                  letterSpacing: '-0.01em',
+                  '--lq-bg': robot ? (sent ? '#1a7f4a' : 'var(--blue)') : 'var(--surface-mid)',
+                  '--lq-fg': robot ? '#fff' : 'var(--text-muted)',
+                  '--lq-fg-hover': '#fff',
+                  '--lq-liquid': sent ? '#146339' : 'var(--text-primary)',
+                  '--lq-arrow': robot ? '#fff' : 'var(--text-muted)',
+                  '--lq-ring': 'transparent', '--lq-ring-hover': 'transparent',
+                  '--lq-h': '52px',
                   boxShadow: sent
                     ? '0 2px 20px rgba(26,127,74,0.35)'
                     : robot && !sending
                     ? '0 2px 20px rgba(56,48,231,0.3), 0 0 40px rgba(108,92,231,0.15)'
                     : 'none',
-                  position: 'relative', overflow: 'hidden',
-                }}
+                  opacity: 1,
+                  cursor: robot ? 'pointer' : 'not-allowed',
+                } as React.CSSProperties}
+                icon={sending
+                  ? <span style={{ display: 'block', width: '16px', height: '16px', border: '2px solid rgba(255,255,255,0.3)', borderTopColor: '#fff', borderRadius: '50%', animation: 'border-rotate 0.8s linear infinite' }} />
+                  : sent
+                  ? <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  : undefined}
               >
-                {/* Shimmer on hover */}
-                {robot && !sending && !sent && (
-                  <motion.div
-                    style={{
-                      position: 'absolute',
-                      top: 0, left: '-100%',
-                      width: '60%', height: '100%',
-                      background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent)',
-                      pointerEvents: 'none',
-                    }}
-                    animate={{ left: ['−100%', '200%'] }}
-                    transition={{ duration: 2.5, repeat: Infinity, repeatDelay: 1, ease: 'easeInOut' }}
-                  />
-                )}
-                <AnimatePresence mode="wait">
-                  {sending ? (
-                    <motion.span
-                      key="sending"
-                      initial={{ opacity: 0, y: 8, filter: 'blur(4px)' }}
-                      animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                      exit={{ opacity: 0, y: -8, filter: 'blur(4px)' }}
-                      transition={{ duration: 0.2 }}
-                      style={{ display: 'flex', alignItems: 'center', gap: '10px' }}
-                    >
-                      <div style={{ width: '16px', height: '16px', border: '2px solid rgba(255,255,255,0.3)', borderTopColor: '#fff', borderRadius: '50%', animation: 'border-rotate 0.8s linear infinite' }} />
-                      Sending...
-                    </motion.span>
-                  ) : sent ? (
-                    <motion.span
-                      key="sent"
-                      initial={{ opacity: 0, y: 8, filter: 'blur(4px)' }}
-                      animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                      exit={{ opacity: 0, y: -8, filter: 'blur(4px)' }}
-                      transition={{ duration: 0.2 }}
-                      style={{ display: 'flex', alignItems: 'center', gap: '10px' }}
-                    >
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                        <polyline points="20 6 9 17 4 12"/>
-                      </svg>
-                      Message Sent — We'll reply shortly!
-                    </motion.span>
-                  ) : (
-                    <motion.span
-                      key="idle"
-                      initial={{ opacity: 0, y: 8, filter: 'blur(4px)' }}
-                      animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                      exit={{ opacity: 0, y: -8, filter: 'blur(4px)' }}
-                      transition={{ duration: 0.2 }}
-                      style={{ display: 'flex', alignItems: 'center', gap: '10px' }}
-                    >
-                      <SendIcon />
-                      Send Message
-                    </motion.span>
-                  )}
-                </AnimatePresence>
-              </motion.button>
+                {sending ? 'Sending…' : sent ? 'Message sent, we will reply shortly' : 'Send message'}
+              </LiquidButton>
 
               <p style={{ fontFamily: 'var(--mono)', fontSize: '11px', color: 'var(--text-dim)', textAlign: 'center', letterSpacing: '0.02em' }}>
                 By submitting, your message will be sent via WhatsApp for fastest response.

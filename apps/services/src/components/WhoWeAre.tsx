@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { LiquidButton } from './LiquidButton';
 
 const INFO_CARDS = [
   {
@@ -201,21 +202,18 @@ export default function WhoWeAre() {
 
             {/* CTAs */}
             <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-              <a
+              <LiquidButton
                 href="https://wa.me/919391440440?text=Hello!%20I%20visited%20your%20Cyberlink%20website%20and%20would%20like%20to%20get%20in%20touch."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-primary btn-sm"
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+                variant="primary"
+                dir="up-right"
               >
-                Get in touch →
-              </a>
-              <a
-                href="#what-we-do"
-                className="btn btn-secondary btn-sm"
-              >
+                Start a conversation
+              </LiquidButton>
+              <LiquidButton href="#what-we-do" variant="secondary" dir="down">
                 View capabilities
-              </a>
+              </LiquidButton>
             </div>
           </div>
 

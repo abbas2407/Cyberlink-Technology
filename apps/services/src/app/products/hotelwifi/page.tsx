@@ -1,4 +1,5 @@
 "use client";
+import { LiquidButton } from '../../../components/LiquidButton';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 
@@ -386,27 +387,18 @@ export default function HotelWifiPage() {
 
             {/* Live Web App Badge */}
             <div style={{ marginBottom: '24px', display: 'flex', justifyContent: 'center', gap: '10px' }}>
-              <a
+              <LiquidButton
                 href="https://app.cyberlink.co.in/"
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  background: '#2563eb',
-                  color: '#ffffff',
-                  padding: '7px 16px',
-                  borderRadius: '9999px',
-                  fontSize: '12.5px',
-                  fontWeight: 600,
-                  textDecoration: 'none',
-                  boxShadow: '0 2px 10px rgba(37, 99, 235, 0.28)',
-                }}
+                variant="custom"
+                size="sm"
+                dir="up-right"
+                className="lq-pill"
+                style={{ '--lq-bg': '#2563eb', '--lq-fg': '#fff', '--lq-fg-hover': '#fff', '--lq-liquid': '#172554', '--lq-arrow': '#fff', fontSize: '13px', boxShadow: '0 2px 10px rgba(15,23,42,0.18)' } as React.CSSProperties}
               >
-                <span>Visit Live App: app.cyberlink.co.in</span>
-                <span>↗</span>
-              </a>
+                Open the live app · app.cyberlink.co.in
+              </LiquidButton>
             </div>
           </header>
 

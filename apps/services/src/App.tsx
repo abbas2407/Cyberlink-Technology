@@ -1,5 +1,8 @@
 import { useState, useEffect } from 'react';
+import { flushSync } from 'react-dom';
+import { reveal } from './utils/transition';
 import Nav from './components/Nav';
+import { LiquidDefs } from './components/LiquidButton';
 import Hero from './components/Hero';
 import Marquee from './components/Marquee';
 import WhatWeDo from './components/WhatWeDo';
@@ -56,9 +59,16 @@ export default function App() {
         if (href.startsWith('/products/')) {
           e.preventDefault();
           later(() => {
-            window.history.pushState({}, '', BASE + href);
-            setCurrentPath(routeOf(href));
-            window.scrollTo(0, 0);
+            const open = () => {
+              window.history.pushState({}, '', BASE + href);
+              flushSync(() => setCurrentPath(routeOf(href)));
+              window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+            };
+            if (!reveal(open)) {
+              window.history.pushState({}, '', BASE + href);
+              setCurrentPath(routeOf(href));
+              window.scrollTo(0, 0);
+            }
           });
           return;
         }
@@ -69,6 +79,17 @@ export default function App() {
           const id = href.slice(1);
 
           later(() => {
+          // Page reveal: jump straight to the section while the old view slides away.
+          const here = document.getElementById(id);
+          if (currentPath === '/' && here && Math.abs(here.getBoundingClientRect().top) < 8) return;
+          const jump = () => {
+            if (currentPath !== '/') {
+              window.history.pushState({}, '', BASE + '/');
+              flushSync(() => setCurrentPath('/'));
+            }
+            document.getElementById(id)?.scrollIntoView({ behavior: 'instant' as ScrollBehavior });
+          };
+          if (reveal(jump)) return;
           if (currentPath !== '/') {
             // Navigate home first, then scroll after the home page renders
             window.history.pushState({}, '', BASE + '/');
@@ -105,6 +126,7 @@ export default function App() {
 
   return (
     <>
+      <LiquidDefs />
       <Nav />
       <WhatsAppButton />
       <div className="push-page" data-drawer-inert>

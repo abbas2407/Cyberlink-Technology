@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react'
 import { hotspots } from '../../data/site'
 import { componentById } from '../../data/components'
 import { openQuote, useUi } from '../../lib/ui'
+import { LiquidButton } from '../ui/LiquidButton'
 import type { Hotspot } from '../../data/types'
 import { Img } from '../ui/Img'
 import { ServerTopArt } from '../ui/ServerArt'
@@ -70,9 +71,9 @@ function Detail({ h, index, total }: { h: Hotspot | null; index: number; total: 
               <button type="button" onClick={() => viewDetails(h)} className="link-draw inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap text-[16px] text-white">
                 View details <ArrowRight size={16} aria-hidden="true" />
               </button>
-              <button type="button" onClick={() => quoteFor(h)} className="btn btn-ghost-white btn-sm">
-                Request quote
-              </button>
+              <LiquidButton variant="ghost" size="sm" onClick={() => quoteFor(h)}>
+                Quote this part
+              </LiquidButton>
             </div>
           </motion.div>
         ) : (
@@ -312,9 +313,9 @@ function MobileCarousel() {
                 <button type="button" onClick={() => viewDetails(h)} className="link-draw inline-flex min-h-[44px] items-center gap-2 text-white">
                   View details <ArrowRight size={16} aria-hidden="true" />
                 </button>
-                <button type="button" onClick={() => quoteFor(h)} className="btn btn-ghost-white btn-sm">
-                  Request quote
-                </button>
+                <LiquidButton variant="ghost" size="sm" onClick={() => quoteFor(h)}>
+                  Quote this part
+                </LiquidButton>
               </div>
             </div>
           </li>

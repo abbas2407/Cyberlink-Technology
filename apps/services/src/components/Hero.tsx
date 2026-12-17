@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
+import { LiquidButton } from './LiquidButton';
 import softwareEngineerImg from '../images/software-engineer.jpg';
 import softwareLifecycleImg from '../images/software-lifecycle.jpg';
 
@@ -72,10 +73,8 @@ const SLIDE_CONTENT = [
     animatedLine: { prefix: 'your ', words: ['field teams', 'HR desk', 'sales outreach', 'hotel guests'], suffix: '' },
     subtitle: <>Four products built in Hyderabad:{' '}<strong style={{ color: '#ffffff', fontWeight: 600 }}>FieldPulse, CyberlinkHR, AgentPro and HotelWifi</strong>.</>,
     badges: ['Multi-tenant SaaS', 'Web and mobile', 'AI automation', 'Built in Hyderabad'],
-    cta1: { label: 'See our software', href: '#softwares' },
-    cta2: { label: 'WhatsApp Us ↗', href: WHATSAPP },
-    bottomLeft: 'Built in Hyderabad',
-    bottomRight: 'Web, mobile and AI products',
+    cta1: { label: 'Explore our software', href: '#softwares' },
+    cta2: { label: 'WhatsApp us', href: WHATSAPP },
   },
 
   // SLIDE 2 — FieldPulse (light theme)
@@ -86,10 +85,8 @@ const SLIDE_CONTENT = [
     animatedLine: { prefix: 'tracked ', words: ['live', 'by GPS', 'with selfie punch'], suffix: '' },
     subtitle: <>GPS attendance, live route tracking, task dispatch and payroll for companies with field teams.</>,
     badges: ['GPS attendance', 'Live route tracking', 'Task dispatch', 'Android app'],
-    cta1: { label: 'See FieldPulse', href: '/products/fieldpulse' },
-    cta2: { label: 'Request a demo ↗', href: WHATSAPP + '?text=I+want+a+demo+of+FieldPulse.' },
-    bottomLeft: 'Built in Hyderabad',
-    bottomRight: 'Web, mobile and AI products',
+    cta1: { label: 'Explore FieldPulse', href: '/products/fieldpulse' },
+    cta2: { label: 'Book a demo', href: WHATSAPP + '?text=I+want+a+demo+of+FieldPulse.' },
   },
 
   // SLIDE 3 — CyberlinkHR (dark theme)
@@ -100,10 +97,8 @@ const SLIDE_CONTENT = [
     animatedLine: { prefix: 'built for ', words: ['India', 'PF and ESIC', 'PT and TDS'], suffix: '' },
     subtitle: <>A multi-tenant HRMS for Indian businesses: attendance, leave, payroll with statutory forms, and recruitment.</>,
     badges: ['GPS and biometric attendance', 'Statutory payroll', 'Recruitment', '2FA and encryption'],
-    cta1: { label: 'See CyberlinkHR', href: '/products/cyberlinkhr' },
-    cta2: { label: 'Request a demo ↗', href: WHATSAPP + '?text=I+want+a+demo+of+CyberlinkHR.' },
-    bottomLeft: 'Built in Hyderabad',
-    bottomRight: 'Web, mobile and AI products',
+    cta1: { label: 'Explore CyberlinkHR', href: '/products/cyberlinkhr' },
+    cta2: { label: 'Book a demo', href: WHATSAPP + '?text=I+want+a+demo+of+CyberlinkHR.' },
   },
 
   // SLIDE 4 — AgentPro (light theme)
@@ -114,10 +109,8 @@ const SLIDE_CONTENT = [
     animatedLine: { prefix: '', words: ['finds leads', 'writes emails', 'follows up', 'sorts replies'], suffix: '' },
     subtitle: <>AgentPro finds business leads, writes personalised emails with AI, follows up and sorts the replies.</>,
     badges: ['Lead finding', 'AI-written emails', 'Automatic follow-ups', 'White-label ready'],
-    cta1: { label: 'See AgentPro', href: '/products/agentpro' },
-    cta2: { label: 'Request a demo ↗', href: WHATSAPP + '?text=I+want+a+demo+of+AgentPro.' },
-    bottomLeft: 'Built in Hyderabad',
-    bottomRight: 'Web, mobile and AI products',
+    cta1: { label: 'Explore AgentPro', href: '/products/agentpro' },
+    cta2: { label: 'Book a demo', href: WHATSAPP + '?text=I+want+a+demo+of+AgentPro.' },
   },
 ];
 
@@ -294,7 +287,6 @@ function CarouselNavigator({
 
 export default function Hero() {
   const [active, setActive] = useState(0);
-  const [magnetPos, setMagnetPos] = useState({ x: 0, y: 0 });
   const [wipe, setWipe] = useState(false);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -302,17 +294,6 @@ export default function Hero() {
     setWipe(true);
     setTimeout(() => setWipe(false), 500);
   };
-
-  const handleMagnet = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    setMagnetPos({
-      x: (e.clientX - cx) * 0.3,
-      y: (e.clientY - cy) * 0.3,
-    });
-  };
-  const resetMagnet = () => setMagnetPos({ x: 0, y: 0 });
 
   const goTo = (i: number) => {
     setActive(i);
@@ -566,54 +547,38 @@ export default function Hero() {
 
                     {/* CTA buttons */}
                     <div className="hero-cta-wrap" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-                      <motion.a
+                      <LiquidButton
                         href={content.cta1.href}
-                        onMouseMove={handleMagnet}
-                        onMouseLeave={resetMagnet}
-                        animate={{ x: magnetPos.x, y: magnetPos.y }}
-                        whileHover={{ scale: 1.03, y: -2 }}
-                        whileTap={{ scale: 0.97 }}
-                        transition={{ duration: 0.18 }}
+                        variant="custom"
+                        dir={content.cta1.href.startsWith('#') ? 'down' : 'right'}
                         className="hero-btn-primary"
                         style={{
-                          display: 'inline-flex', alignItems: 'center', gap: '6px',
-                          height: '48px', padding: '0 28px',
-                          borderRadius: '12px',
-                          background: colors.cta1Bg, color: colors.cta1Text,
-                          fontFamily: 'var(--font)', fontWeight: 700, fontSize: '15px',
-                          textDecoration: 'none', border: 'none',
-                          boxShadow: isDark(active)
-                            ? '0 4px 20px rgba(0,0,0,0.4)'
-                            : '0 4px 20px rgba(15,23,42,0.18)',
-                          cursor: 'pointer',
-                          letterSpacing: '-0.01em',
-                        }}
+                          '--lq-bg': colors.cta1Bg, '--lq-fg': colors.cta1Text, '--lq-fg-hover': '#fff',
+                          '--lq-liquid': 'var(--blue)', '--lq-arrow': '#fff',
+                          '--lq-ring': 'transparent', '--lq-ring-hover': 'transparent',
+                          boxShadow: isDark(active) ? '0 4px 20px rgba(0,0,0,0.4)' : '0 4px 20px rgba(15,23,42,0.18)',
+                        } as React.CSSProperties}
                       >
                         {content.cta1.label}
-                      </motion.a>
+                      </LiquidButton>
 
-                      <motion.a
+                      <LiquidButton
                         href={content.cta2.href}
                         target={content.cta2.href.startsWith('http') ? '_blank' : undefined}
                         rel={content.cta2.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                        whileHover={{ scale: 1.03, y: -2 }}
-                        whileTap={{ scale: 0.97 }}
-                        transition={{ duration: 0.18 }}
+                        variant="custom"
+                        dir="up-right"
                         className="hero-btn-secondary"
                         style={{
-                          display: 'inline-flex', alignItems: 'center', gap: '6px',
-                          height: '48px', padding: '0 24px',
-                          borderRadius: '12px',
-                          border: `1.5px solid ${colors.cta2Border}`,
-                          color: colors.cta2Text, fontFamily: 'var(--font)',
-                          fontWeight: 600, fontSize: '15px',
-                          textDecoration: 'none', background: 'transparent',
-                          backdropFilter: 'blur(6px)',
-                          cursor: 'pointer', letterSpacing: '-0.01em',
-                        }}
+                          '--lq-bg': 'transparent', '--lq-fg': colors.cta2Text,
+                          '--lq-fg-hover': isDark(active) ? '#0f172a' : '#fff',
+                          '--lq-liquid': isDark(active) ? '#ffffff' : '#0f172a',
+                          '--lq-arrow': isDark(active) ? '#0f172a' : '#ffffff',
+                          '--lq-ring': colors.cta2Border, '--lq-ring-hover': isDark(active) ? '#ffffff' : '#0f172a',
+                        } as React.CSSProperties}
                       >
                         {content.cta2.label}
-                      </motion.a>
+                      </LiquidButton>
                     </div>
                   </>
                 );
@@ -623,66 +588,10 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* ── Bottom trust bar ── */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={`bar-${active}`}
-          className="hero-trust-bar"
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.4, ease: 'easeOut' }}
-          style={{
-            position: 'absolute',
-            bottom: 0, left: 0, right: 0,
-            height: '48px',
-            background: isDark(active)
-              ? 'rgba(0,0,0,0.35)'
-              : 'rgba(255,255,255,0.55)',
-            backdropFilter: 'blur(10px)',
-            borderTop: isDark(active)
-              ? '1px solid rgba(255,255,255,0.08)'
-              : '1px solid rgba(15,23,42,0.08)',
-            display: 'flex', alignItems: 'center',
-            padding: '0 48px',
-            gap: '24px',
-            zIndex: 3,
-          }}
-        >
-          <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{
-              width: '7px', height: '7px', borderRadius: '50%',
-              background: '#22c55e', flexShrink: 0,
-              boxShadow: '0 0 6px rgba(34,197,94,0.6)',
-            }} />
-            <span style={{
-              fontFamily: 'var(--mono)', fontSize: '14px', fontWeight: 500,
-              color: isDark(active) ? 'rgba(255,255,255,0.55)' : 'rgba(15,23,42,0.55)',
-              letterSpacing: '0.04em',
-            }}>
-              {SLIDE_CONTENT[active].bottomLeft}
-            </span>
-          </span>
-
-          <span style={{
-            color: isDark(active) ? 'rgba(255,255,255,0.2)' : 'rgba(15,23,42,0.2)',
-            fontSize: '12px',
-          }}>·</span>
-
-          <span style={{
-            fontFamily: 'var(--mono)', fontSize: '14px', fontWeight: 500,
-            color: isDark(active) ? 'rgba(255,255,255,0.55)' : 'rgba(15,23,42,0.55)',
-            letterSpacing: '0.04em',
-          }}>
-            {SLIDE_CONTENT[active].bottomRight}
-          </span>
-        </motion.div>
-      </AnimatePresence>
-
       {/* ── Carousel Navigator ── */}
       <div className="hero-carousel-nav" style={{
         position: 'absolute',
-        bottom: '64px',
+        bottom: '40px',
         right: '48px',
         zIndex: 4,
       }}>
@@ -708,9 +617,6 @@ export default function Hero() {
             font-size: clamp(28px, 7.8vw, 42px) !important;
             line-height: 1.12 !important;
             margin-bottom: 16px !important;
-          }
-          .hero-trust-bar {
-            display: none !important;
           }
           .hero-carousel-nav {
             bottom: 20px !important;

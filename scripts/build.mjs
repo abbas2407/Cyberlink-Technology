@@ -3,7 +3,7 @@
 //   /hardware  hardware  (apps/hardware)
 //   /software  software  (apps/services)
 import { spawnSync } from 'node:child_process'
-import { cpSync, existsSync, mkdirSync, rmSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -32,6 +32,9 @@ for (const app of apps) {
   if (!existsSync(join(cwd, 'node_modules'))) run(['ci'], cwd)
   run(['run', 'build'], cwd)
   cpSync(join(cwd, 'dist'), join(out, app.target), { recursive: true })
+  // Hold the first paint until the app has rendered, so page reveals never open onto an empty page.
+  const page = join(out, app.target, 'index.html')
+  writeFileSync(page, readFileSync(page, 'utf8').replace(/<script type="module"/g, '<script type="module" blocking="render"'))
 }
 
 console.log('\nBuilt ->', out)

@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { MapPin } from 'lucide-react'
 import { Img } from '../ui/Img'
+import { LiquidButton } from '../ui/LiquidButton'
 import { Reveal, RevealGroup, RevealItem } from '../ui/Reveal'
 import { SplitText } from '../ui/SplitText'
 import { CountUp } from '../ui/Counters'
@@ -129,7 +130,7 @@ export function About({ showHeading = true }: { showHeading?: boolean }) {
           </dl>
 
           <Reveal className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="btn btn-primary">Talk to our team</a>
+            <LiquidButton href={WHATSAPP_URL} target="_blank" rel="noreferrer" variant="primary" dir="up-right">Talk to our experts</LiquidButton>
             <p className="small flex items-start gap-2 text-ink2"><MapPin size={16} aria-hidden="true" className="mt-0.5 shrink-0" />{ADDRESS}</p>
           </Reveal>
         </div>

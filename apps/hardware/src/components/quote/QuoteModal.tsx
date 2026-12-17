@@ -4,6 +4,7 @@ import { Check, Loader2, Mail, MessageCircle, Minus, Plus, Trash2, X } from 'luc
 import { useUi } from '../../lib/ui'
 import { useOverlay } from '../../hooks/useOverlay'
 import { Magnetic } from '../ui/Magnetic'
+import { LiquidButton } from '../ui/LiquidButton'
 import { CATEGORY_OPTIONS, CONDITIONS, CONTACT_METHODS } from '../../data/quote'
 import { makeRef, mailtoUrl, submitQuote, whatsappUrl, type QuotePayload } from '../../lib/submitQuote'
 import { EASE_OUT } from '../../lib/motion'
@@ -218,8 +219,8 @@ export function QuoteModal() {
                   ))}
                 </ul>
                 <div className="mt-8 flex flex-wrap justify-center gap-3">
-                  <button type="button" onClick={done} className="btn btn-primary">Done</button>
-                  <a href={whatsappUrl(payload)} target="_blank" rel="noreferrer" className="btn btn-outline"><MessageCircle size={18} aria-hidden="true" /> Chat on WhatsApp</a>
+                  <LiquidButton variant="primary" onClick={done}>Back to site</LiquidButton>
+                  <LiquidButton href={whatsappUrl(payload)} target="_blank" rel="noreferrer" variant="outline" dir="up-right" icon={<MessageCircle size={18} />}>Chat on WhatsApp</LiquidButton>
                 </div>
               </div>
             ) : status === 'fallback' && payload ? (
@@ -228,8 +229,8 @@ export function QuoteModal() {
                 <p className="mt-3 text-ink2">We could not send this automatically. Your request is ready. Send it by WhatsApp or email and we will reply within 24 hours.</p>
                 <p className="mt-4 text-[15px] text-ink2">Reference <span className="mono font-bold text-ink">{payload.ref}</span></p>
                 <div className="mt-8 grid gap-3 sm:grid-cols-2">
-                  <a href={whatsappUrl(payload)} target="_blank" rel="noreferrer" className="btn btn-primary"><MessageCircle size={18} aria-hidden="true" /> Send via WhatsApp</a>
-                  <a href={mailtoUrl(payload)} className="btn btn-outline"><Mail size={18} aria-hidden="true" /> Send via Email</a>
+                  <LiquidButton href={whatsappUrl(payload)} target="_blank" rel="noreferrer" variant="primary" dir="up-right" icon={<MessageCircle size={18} />}>Send via WhatsApp</LiquidButton>
+                  <LiquidButton href={mailtoUrl(payload)} variant="outline" dir="up-right" icon={<Mail size={18} />}>Send via email</LiquidButton>
                 </div>
                 <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
                   {hasEndpoint && <button type="button" onClick={() => void send(payload)} className="link-draw min-h-[44px] text-brand">Try sending again</button>}
@@ -377,9 +378,9 @@ export function QuoteModal() {
 
                 <div className="border-t border-line bg-white p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] md:px-8">
                   <Magnetic className="block w-full">
-                    <button type="submit" disabled={status === 'sending'} aria-busy={status === 'sending'} className="btn btn-primary w-full disabled:opacity-70">
-                      {status === 'sending' ? <><Loader2 size={18} aria-hidden="true" className="animate-spin" /> Sending…</> : <><Check size={18} aria-hidden="true" /> Send Quote Request</>}
-                    </button>
+                    <LiquidButton type="submit" block variant="primary" disabled={status === 'sending'} aria-busy={status === 'sending'} icon={status === 'sending' ? <Loader2 size={18} className="animate-spin" /> : <Check size={18} />}>
+                      {status === 'sending' ? 'Sending…' : 'Send quote request'}
+                    </LiquidButton>
                   </Magnetic>
                   {attempted && Object.keys(errors).length > 0 && <p role="alert" className="small mt-2 text-center text-sale">Please fix the highlighted fields.</p>}
                 </div>

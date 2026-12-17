@@ -1,5 +1,6 @@
 import { MessageCircle } from 'lucide-react'
 import { Reveal } from '../ui/Reveal'
+import { LiquidButton } from '../ui/LiquidButton'
 import { openQuote } from '../../lib/ui'
 import { PHONE, WHATSAPP_URL } from '../../data/site'
 
@@ -13,10 +14,10 @@ export function ClosingBand() {
           <h2 className="max-w-[18ch] text-[clamp(30px,3.6vw,44px)] font-extrabold leading-[1.15] !text-white">Need 10+ units? Get a bulk quote in 24 hours.</h2>
         </Reveal>
         <Reveal delay={0.1} className="flex flex-wrap gap-4">
-          <button type="button" className="btn btn-white" onClick={() => openQuote()}>Request a Quote</button>
-          <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="btn btn-ghost-white">
-            <MessageCircle size={18} aria-hidden="true" /> WhatsApp {PHONE}
-          </a>
+          <LiquidButton variant="white" onClick={() => openQuote()}>Request bulk quote</LiquidButton>
+          <LiquidButton href={WHATSAPP_URL} target="_blank" rel="noreferrer" variant="ghost" dir="up-right" icon={<MessageCircle size={18} />}>
+            WhatsApp {PHONE}
+          </LiquidButton>
         </Reveal>
       </div>
     </section>
