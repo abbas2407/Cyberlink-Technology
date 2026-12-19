@@ -86,7 +86,7 @@ export function DivisionCard({ title, text, href, variants, surface, backdrop, a
               <h2 className="text-[24px] leading-[1.25] font-extrabold sm:text-[28px] md:max-lg:text-[24px]">{title}</h2>
 
               <div className="mt-3 flex items-end justify-between gap-4 max-[360px]:flex-col sm:gap-6 md:max-lg:flex-col">
-                <p id={textId} className="max-w-[38ch] text-[16px] leading-[1.6] text-ink2 max-[360px]:self-stretch md:max-lg:self-stretch">
+                <p id={textId} className="max-w-[38ch] text-[16px] leading-[1.6] text-ink2 max-[360px]:self-stretch md:min-h-[4.8em] md:self-start md:max-lg:self-stretch">
                   {text}
                 </p>
 

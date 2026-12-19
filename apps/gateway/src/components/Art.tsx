@@ -66,48 +66,32 @@ export function ServerStack({ className }: { className?: string }) {
   )
 }
 
-const NODES: [number, number, number][] = [
-  [46, 58, 11],
-  [96, 164, 15],
-  [128, 40, 8],
-  [180, 110, 26],
-  [248, 46, 14],
-  [318, 82, 9],
-  [278, 168, 12],
-  [34, 132, 6],
-  [326, 148, 6],
-]
-
-const LINKS: [number, number][] = [
-  [0, 2],
-  [0, 3],
-  [0, 7],
-  [1, 3],
-  [1, 7],
-  [2, 3],
-  [3, 4],
-  [3, 6],
-  [4, 5],
-  [4, 2],
-  [6, 8],
-  [5, 8],
-]
-
-export function NodeGraph({ className }: { className?: string }) {
+/** Software twin of ServerStack: same canvas, projection, shadow and colours. */
+export function CodeMonitor({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 360 220" className={className} aria-hidden="true" fill="none">
-      <g stroke="var(--brand)" strokeWidth="1.5" opacity="0.38">
-        {LINKS.map(([a, b]) => (
-          <line key={`${a}-${b}`} x1={NODES[a][0]} y1={NODES[a][1]} x2={NODES[b][0]} y2={NODES[b][1]} />
-        ))}
+    <svg viewBox="0 0 360 220" className={className} aria-hidden="true">
+      <ellipse cx="180" cy="204" rx="124" ry="10" fill="#0a0f1c" opacity="0.08" />
+      {/* stand */}
+      <path d="M149 172 H191 L196 192 H144 Z" fill="#c9ccda" stroke="#aeb3c7" strokeLinejoin="round" />
+      <path d="M112 192 L128 184 H244 L228 192 Z" fill="#eeebff" stroke="#c9c7ee" strokeLinejoin="round" />
+      <path d="M228 192 L244 184 V193 L228 202 Z" fill="#c9ccda" stroke="#aeb3c7" strokeLinejoin="round" />
+      <rect x="112" y="192" width="116" height="10" rx="2" fill="#f8f9ff" stroke="#aeb3c7" />
+      {/* top and side faces */}
+      <path d="M46 30 L70 14 H318 L294 30 Z" fill="#eeebff" stroke="#c9c7ee" strokeLinejoin="round" />
+      <path d="M294 30 L318 14 V156 L294 174 Z" fill="#c9ccda" stroke="#aeb3c7" strokeLinejoin="round" />
+      <path d="M96 19 H276 M84 25 H264" stroke="#c9c7ee" strokeWidth="2" strokeLinecap="round" />
+      {/* monitor front */}
+      <rect x="46" y="30" width="248" height="144" rx="6" fill="#f8f9ff" stroke="#aeb3c7" />
+      <rect x="56" y="40" width="228" height="108" rx="4" fill="#1b2240" />
+      {/* code mark */}
+      <g fill="none" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M136 70 L112 94 L136 118 M204 70 L228 94 L204 118" stroke="#eeebff" />
+        <path d="M182 64 L158 124" stroke="#7b75ff" />
       </g>
-      <circle cx="180" cy="110" r="44" stroke="var(--brand)" strokeWidth="1.5" strokeDasharray="3 7" opacity="0.5" />
-      {NODES.map(([x, y, r], i) => (
-        <g key={i}>
-          <circle cx={x} cy={y} r={r} fill={i === 3 ? 'var(--brand)' : '#fff'} stroke="var(--brand)" strokeWidth="2" />
-          {r >= 9 && <circle cx={x} cy={y} r={r * 0.34} fill={i === 3 ? '#fff' : 'var(--brand)'} />}
-        </g>
-      ))}
+      {/* controls */}
+      <rect x="154" y="158" width="32" height="6" rx="3" fill="#3b4570" />
+      <circle cx="262" cy="161" r="5" fill="#3830e7" />
+      <circle cx="277" cy="161" r="3" fill="#aeb3c7" />
     </svg>
   )
 }

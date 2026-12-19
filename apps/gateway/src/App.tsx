@@ -1,6 +1,6 @@
 import { MotionConfig, motion, type Variants } from 'framer-motion'
 import { useState } from 'react'
-import { CircuitTraces, NodeGraph, ServerStack } from './components/Art'
+import { CircuitTraces, CodeMonitor, ServerStack } from './components/Art'
 import { Cursor } from './components/Cursor'
 import { DivisionCard } from './components/DivisionCard'
 import { SplitText } from './components/SplitText'
@@ -80,8 +80,12 @@ export default function App() {
               href={import.meta.env.VITE_SERVICES_URL || "/software/"}
               variants={rise}
               surface="bg-white"
-              backdrop={<span className={TINT} />}
-              art={<NodeGraph className="block h-auto w-full" />}
+              backdrop={
+                <span className={TINT}>
+                  <CircuitTraces className="h-full w-full" />
+                </span>
+              }
+              art={<CodeMonitor className="block h-auto w-full" />}
             />
           </motion.ul>
         </main>
