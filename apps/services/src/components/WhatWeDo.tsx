@@ -68,7 +68,7 @@ const CARDS: Card[] = [
     tag: 'SaaS',
     title: 'Multi-tenant SaaS',
     body: 'One platform for many customers, with vendor panels, company admins and role-based access from the start.',
-    footer: 'FieldPulse · CyberlinkHR · AgentPro',
+    footer: 'FieldPrime · CyberlinkHR · AgentPro',
     delay: 160,
   },
   {

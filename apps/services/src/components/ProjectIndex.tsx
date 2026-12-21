@@ -1,3 +1,4 @@
+import { BASE } from '../data/links';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { PRODUCTS, type SoftwareProduct } from '../data/software';
 import { LiquidButton } from './LiquidButton';
@@ -12,7 +13,6 @@ import { LiquidButton } from './LiquidButton';
    to element styles, so React never re-renders while scrolling.
    ───────────────────────────────────────────────────────── */
 
-const BASE = import.meta.env.PROD ? '/software' : '';
 const N = PRODUCTS.length;
 const NAV_H = 62;
 /** Scroll distance of one step, in viewport heights. */
@@ -21,7 +21,7 @@ const STEP = 0.85;
 const HOLD = 0.5;
 
 const IMAGES: Record<string, string> = {
-  fieldpulse: `${BASE}/images/sw-fieldpulse.jpg`,
+  fieldprime: `${BASE}/images/sw-fieldprime.jpg`,
   hotelwifi: `${BASE}/images/sw-hotelwifi.jpg`,
   cyberlinkhr: `${BASE}/images/sw-cyberlinkhr.jpg`,
   agentpro: `${BASE}/images/sw-agentpro.jpg`,
@@ -63,7 +63,7 @@ function Caption({ p, i }: { p: SoftwareProduct; i: number }) {
       )}
       <div className="pi-cta">
         <LiquidButton href={demoUrl(p)} target="_blank" rel="noopener noreferrer" variant="primary" size="sm" dir="up-right">Request a demo</LiquidButton>
-        <LiquidButton href={p.showcasePath} target="_blank" rel="noopener noreferrer" variant="secondary" size="sm">View showcase</LiquidButton>
+        <LiquidButton href={BASE + p.showcasePath} target="_blank" rel="noopener noreferrer" variant="secondary" size="sm">View showcase</LiquidButton>
       </div>
     </>
   );

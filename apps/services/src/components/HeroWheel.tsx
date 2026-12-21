@@ -1,3 +1,4 @@
+import { BASE } from '../data/links';
 import { useEffect, useRef, useState } from 'react';
 import cyberlinkLogo from '../images/cyberlink-logo.png';
 import { LiquidButton } from './LiquidButton';
@@ -21,13 +22,13 @@ interface Segment {
 
 // products and solutions alternate, so the two tints alternate round the ring
 const SEGMENTS: Segment[] = [
-  { label: 'FieldPulse', title: 'FieldPulse', kind: 'Product', text: 'GPS attendance, live route tracking, task dispatch and payroll.', href: '/products/fieldpulse' },
+  { label: 'FieldPrime', title: 'FieldPrime', kind: 'Product', text: 'GPS attendance, live route tracking, task dispatch and payroll.', href: `${BASE}/products/fieldprime` },
   { label: 'Web apps', title: 'Custom web apps', kind: 'Solution', text: 'Web apps, internal tools and dashboards built around your workflow.', href: '#what-we-do' },
-  { label: 'CyberlinkHR', title: 'CyberlinkHR', kind: 'Product', text: 'Multi-tenant HRMS with attendance, payroll and statutory forms.', href: '/products/cyberlinkhr' },
+  { label: 'CyberlinkHR', title: 'CyberlinkHR', kind: 'Product', text: 'Multi-tenant HRMS with attendance, payroll and statutory forms.', href: `${BASE}/products/cyberlinkhr` },
   { label: 'Mobile apps', title: 'Mobile apps', kind: 'Solution', text: 'Android apps that work with your web platform.', href: '#what-we-do' },
-  { label: 'AgentPro', title: 'AgentPro', kind: 'Product', text: 'Finds leads, writes emails, follows up and sorts the replies.', href: '/products/agentpro' },
+  { label: 'AgentPro', title: 'AgentPro', kind: 'Product', text: 'Finds leads, writes emails, follows up and sorts the replies.', href: `${BASE}/products/agentpro` },
   { label: 'SaaS', title: 'Multi-tenant SaaS', kind: 'Solution', text: 'One platform for many customers, with role-based access.', href: '#what-we-do' },
-  { label: 'HotelWifi', title: 'HotelWifi', kind: 'Product', text: 'Guest WiFi platform for hotels.', href: '/products/hotelwifi' },
+  { label: 'HotelWifi', title: 'HotelWifi', kind: 'Product', text: 'Guest WiFi platform for hotels.', href: `${BASE}/products/hotelwifi` },
   { label: 'Automation', title: 'Automation and AI', kind: 'Solution', text: 'Workflow automation, API integrations and AI that sorts and alerts.', href: '#what-we-do' },
 ];
 

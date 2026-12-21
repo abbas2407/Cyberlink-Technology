@@ -10,7 +10,7 @@ const SLIDE_TITLES = [
   "3 of 3: Route Replay, Time Scrubber & Halt Analytics"
 ];
 
-export default function FieldPulsePage() {
+export default function FieldPrimePage() {
   const [currentSlide, setCurrentSlide] = useState(1);
 
   const switchSlide = useCallback((idx: number) => {
@@ -268,7 +268,7 @@ export default function FieldPulsePage() {
                   <svg style={{ width: '14px', height: '14px', color: '#94a3b8' }} fill="currentColor" viewBox="0 0 20 20">
                     <path clipRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" fillRule="evenodd" />
                   </svg>
-                  app.fieldpulse.in · Live GPS Dashboard
+                  app.fieldprime.in · Live GPS Dashboard
                 </div>
               </div>
               {/* Right: LIVE badge + sync time */}

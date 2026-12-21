@@ -25,3 +25,7 @@ node scripts/build.mjs
 ```
 
 Output is `dist/`, laid out as the table above.
+
+## SEO
+
+Titles, descriptions, sitemap and robots.txt come from the build. See [docs/SEO.md](docs/SEO.md).

@@ -20,7 +20,7 @@ Env (see `.env.example`): `VITE_GATEWAY_URL`, `VITE_HARDWARE_URL`.
 - **HotelWifi features and tech stack**: `features: []` and `stack: []` in `src/data/software.ts` (marked TODO).
 - **Product URLs**: `href` in `src/data/software.ts`. Current values are the live URLs already used in the old code.
 - **Screenshots**: drop these files into `src/images/screenshots/`. They replace the placeholders automatically.
-  - `fieldpulse.png`
+  - `fieldprime.png`
   - `hotelwifi.png`
   - `cyberlinkhr.png`
   - `agentpro.png`

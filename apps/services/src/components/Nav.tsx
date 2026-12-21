@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 
 import cyberlinkLogo from '../images/cyberlink-logo.png';
-import { GATEWAY_URL, HARDWARE_URL } from '../data/links';
+import { BASE, GATEWAY_URL, HARDWARE_URL } from '../data/links';
 import { usePushDrawer } from './usePushDrawer';
 import { LiquidButton } from './LiquidButton';
 
@@ -140,14 +140,14 @@ export default function Nav() {
                 </span>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
                   {[
-                    { name: 'FieldPulse', path: '/products/fieldpulse', cat: 'Fleet GPS' },
+                    { name: 'FieldPrime', path: '/products/fieldprime', cat: 'Fleet GPS' },
                     { name: 'CyberlinkHR', path: '/products/cyberlinkhr', cat: 'Payroll' },
                     { name: 'HotelWifi', path: '/products/hotelwifi', cat: 'Hotspot' },
                     { name: 'AgentPro', path: '/products/agentpro', cat: 'CRM Desk' },
                   ].map(p => (
                     <a
                       key={p.name}
-                      href={p.path}
+                      href={BASE + p.path}
                       onClick={() => setMobileOpen(false)}
                       style={{
                         padding: '10px 12px', borderRadius: '10px',

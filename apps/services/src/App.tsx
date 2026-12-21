@@ -12,16 +12,16 @@ import Softwares from './components/Softwares';
 import ContactForm from './components/ContactForm';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
-import FieldPulsePage from './app/products/fieldpulse/page';
+import FieldPrimePage from './app/products/fieldprime/page';
 import CyberlinkHRPage from './app/products/cyberlinkhr/page';
 import HotelWifiPage from './app/products/hotelwifi/page';
 import AgentProPage from './app/products/agentpro/page';
 import { InView } from './components/InView';
 import { TECH_STACK } from './data/software';
+import { BASE } from './data/links';
+import seo from '../../../seo/pages.json';
 
-// The app is served from a sub-path in production (`/software/`), at the root in dev.
-// (vite-plugin-singlefile forces BASE_URL to './', so the path is set here.)
-const BASE = import.meta.env.PROD ? '/software' : '';
+// vite-plugin-singlefile forces BASE_URL to './', so the path comes from data/links.
 /** Pathname relative to the app base, without a trailing slash (home is '/'). */
 const routeOf = (pathname: string) => {
   const rel = BASE && pathname.startsWith(BASE) ? pathname.slice(BASE.length) : pathname;
@@ -40,6 +40,15 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
+  // Keep the tab title and canonical URL right after in-app navigation.
+  useEffect(() => {
+    const page = seo.pages.find((p) => p.path === (currentPath === '/' ? '/software/' : '/software' + currentPath));
+    if (!page) return;
+    document.title = page.title;
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', seo.origin + page.path);
+    document.querySelector('meta[name="description"]')?.setAttribute('content', page.description);
+  }, [currentPath]);
+
   // Intercept normal anchor tag clicks for client-side routing
   useEffect(() => {
     const handleLinkClick = (e: MouseEvent) => {
@@ -55,17 +64,17 @@ export default function App() {
         const later = (fn: () => void) =>
           document.documentElement.classList.contains('drawer-active') ? window.setTimeout(fn, 650) : fn();
 
-        // In-app routes (e.g. /products/fieldpulse). Other absolute links, such as the gateway, load normally.
-        if (href.startsWith('/products/')) {
+        // In-app routes (e.g. /products/fieldprime). Other absolute links, such as the gateway, load normally.
+        if (href.startsWith(BASE + '/products/')) {
           e.preventDefault();
           later(() => {
             const open = () => {
-              window.history.pushState({}, '', BASE + href);
+              window.history.pushState({}, '', href);
               flushSync(() => setCurrentPath(routeOf(href)));
               window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
             };
             if (!reveal(open)) {
-              window.history.pushState({}, '', BASE + href);
+              window.history.pushState({}, '', href);
               setCurrentPath(routeOf(href));
               window.scrollTo(0, 0);
             }
@@ -119,7 +128,7 @@ export default function App() {
     return () => document.removeEventListener('click', handleLinkClick);
   }, [currentPath]);
 
-  const isFieldPulse = currentPath === '/products/fieldpulse';
+  const isFieldPrime = currentPath === '/products/fieldprime';
   const isCyberlinkHR = currentPath === '/products/cyberlinkhr';
   const isHotelWifi = currentPath === '/products/hotelwifi';
   const isAgentPro = currentPath === '/products/agentpro';
@@ -130,9 +139,9 @@ export default function App() {
       <Nav />
       <WhatsAppButton />
       <div className="push-page" data-drawer-inert>
-      {isFieldPulse ? (
+      {isFieldPrime ? (
         <main>
-          <FieldPulsePage />
+          <FieldPrimePage />
         </main>
       ) : isCyberlinkHR ? (
         <main>

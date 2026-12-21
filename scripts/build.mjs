@@ -6,6 +6,7 @@ import { spawnSync } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { applySeo } from './seo.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const out = join(root, 'dist')
@@ -36,5 +37,8 @@ for (const app of apps) {
   const page = join(out, app.target, 'index.html')
   writeFileSync(page, readFileSync(page, 'utf8').replace(/<script type="module"/g, '<script type="module" blocking="render"'))
 }
+
+// Per-page titles and tags, sitemap.xml, robots.txt and 404.html.
+applySeo(out)
 
 console.log('\nBuilt ->', out)

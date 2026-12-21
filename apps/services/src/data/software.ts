@@ -4,7 +4,7 @@ export type FeatureIcon =
   | 'shield' | 'navigation' | 'clipboard' | 'mapPin' | 'receipt' | 'smartphone'
   | 'users' | 'barChart' | 'fileBadge' | 'database' | 'bot' | 'mail' | 'inbox' | 'flame' | 'layers';
 
-export type ProductId = 'fieldpulse' | 'hotelwifi' | 'cyberlinkhr' | 'agentpro';
+export type ProductId = 'fieldprime' | 'hotelwifi' | 'cyberlinkhr' | 'agentpro';
 
 export interface SoftwareProduct {
   id: ProductId;
@@ -24,8 +24,8 @@ export interface SoftwareProduct {
 
 export const PRODUCTS: SoftwareProduct[] = [
   {
-    id: 'fieldpulse',
-    name: 'FieldPulse',
+    id: 'fieldprime',
+    name: 'FieldPrime',
     tagline: 'Field workforce operations and HRMS',
     description:
       'Run field teams from a web admin panel, a vendor portal and an Android app. Multi-tenant, with roles for vendor admin, company admin, operations manager, field supervisor and field worker.',
@@ -40,8 +40,8 @@ export const PRODUCTS: SoftwareProduct[] = [
     builtFor: 'Companies with field teams',
     stack: ['FastAPI', 'React Native', 'Leaflet'],
     href: 'https://fp.cyberlink.co.in/',
-    showcasePath: '/products/fieldpulse',
-    screenshot: 'fieldpulse.png',
+    showcasePath: '/products/fieldprime',
+    screenshot: 'fieldprime.png',
   },
   {
     id: 'hotelwifi',

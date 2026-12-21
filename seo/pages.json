@@ -1,0 +1,62 @@
+{
+  "origin": "https://www.cyberlinktechno.com",
+  "pages": [
+    {
+      "key": "home",
+      "path": "/",
+      "file": "index.html",
+      "title": "Cyberlink Technology | Server Hardware, IT Services and Software",
+      "description": "Cyberlink Technology, Hyderabad: server memory, storage and networking parts, IT services, and business software. Choose Hardware & Services or Software."
+    },
+    {
+      "key": "hardware",
+      "path": "/hardware/",
+      "file": "hardware/index.html",
+      "title": "Server Memory, Drives and Networking Hardware | Cyberlink",
+      "description": "Server memory, drives, RAID controllers, power supplies and network cards, plus IT services. Tested in Hyderabad, shipped across India and overseas."
+    },
+    {
+      "key": "software",
+      "path": "/software/",
+      "file": "software/index.html",
+      "title": "Business Software for Field Teams, HR and AI Outreach | Cyberlink",
+      "description": "Software from Cyberlink Technology, Hyderabad: FieldPrime, CyberlinkHR, AgentPro and HotelWifi, plus custom web and mobile apps for your business."
+    },
+    {
+      "key": "fieldprime",
+      "path": "/software/products/fieldprime",
+      "file": "software/products/fieldprime/index.html",
+      "name": "FieldPrime",
+      "appUrl": "https://fp.cyberlink.co.in/",
+      "title": "FieldPrime: Field Team GPS Tracking and Attendance | Cyberlink",
+      "description": "FieldPrime gives field teams GPS attendance with selfie punch, live route tracking, task dispatch, site visit reports and payroll, on web and Android."
+    },
+    {
+      "key": "cyberlinkhr",
+      "path": "/software/products/cyberlinkhr",
+      "file": "software/products/cyberlinkhr/index.html",
+      "name": "CyberlinkHR",
+      "appUrl": "https://hrms.cyberlink.co.in/",
+      "title": "CyberlinkHR: HRMS and Payroll Software for Indian Businesses",
+      "description": "CyberlinkHR handles employees, leave, attendance and payroll with PF, ESIC, PT and TDS. Multi-tenant HRMS with 2FA and encrypted personal data."
+    },
+    {
+      "key": "hotelwifi",
+      "path": "/software/products/hotelwifi",
+      "file": "software/products/hotelwifi/index.html",
+      "name": "HotelWifi",
+      "appUrl": "https://app.cyberlink.co.in/",
+      "title": "HotelWifi: Guest WiFi Management for Hotels | Cyberlink",
+      "description": "HotelWifi helps hotels provide WiFi to their guests and manage it from one dashboard. Built by Cyberlink Technology, Hyderabad."
+    },
+    {
+      "key": "agentpro",
+      "path": "/software/products/agentpro",
+      "file": "software/products/agentpro/index.html",
+      "name": "AgentPro",
+      "appUrl": "https://agent.cyberlink.co.in/",
+      "title": "AgentPro: AI Lead Generation and Email Follow-up | Cyberlink",
+      "description": "AgentPro finds business leads, writes personalised emails with AI, follows up automatically and sorts replies, so you step in when someone is interested."
+    }
+  ]
+}

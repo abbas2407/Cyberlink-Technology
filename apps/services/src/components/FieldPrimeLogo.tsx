@@ -1,17 +1,17 @@
 
-interface FieldPulseLogoProps {
+interface FieldPrimeLogoProps {
   size?: number;
   variant?: 'light' | 'dark';
   showText?: boolean;
   backgroundColor?: string;
 }
 
-export default function FieldPulseLogo({
+export default function FieldPrimeLogo({
   size = 40,
   variant = 'light',
   showText = true,
   backgroundColor,
-}: FieldPulseLogoProps) {
+}: FieldPrimeLogoProps) {
   const isLight = variant === 'light';
   
   // Outer hexagon color: #1a1c1a (product theme dark) or #faf9f6 (product theme light)

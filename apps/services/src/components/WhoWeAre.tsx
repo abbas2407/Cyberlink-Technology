@@ -22,7 +22,7 @@ const INFO_CARDS = [
     ),
     label: 'WE BUILD',
     title: '4 products',
-    sub: 'FieldPulse, CyberlinkHR, AgentPro, HotelWifi',
+    sub: 'FieldPrime, CyberlinkHR, AgentPro, HotelWifi',
   },
   {
     icon: (
