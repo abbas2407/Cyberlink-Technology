@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion, useInView, useScroll, useTransform } from 'framer-motion'
 import { MapPin } from 'lucide-react'
 import { Img } from '../ui/Img'
 import { LiquidButton } from '../ui/LiquidButton'
@@ -63,38 +63,40 @@ const stats = [
 export function About({ showHeading = true }: { showHeading?: boolean }) {
   const reduced = useReducedMotion()
   const photoRef = useRef<HTMLDivElement>(null)
+  // Watch the unclipped wrapper: an element clipped to nothing never counts as "in view".
+  const photoSeen = useInView(photoRef, { once: true, margin: '-10%' })
   const { scrollYProgress } = useScroll({ target: photoRef, offset: ['start end', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], reduced ? ['0%', '0%'] : ['-9%', '9%'])
 
   return (
     <section id="about" aria-labelledby="about-title" className="section-y bg-white">
       <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-24">
-        <motion.div
-          ref={photoRef}
-          initial={reduced ? { opacity: 0 } : { clipPath: 'inset(50% 50% 50% 50% round 220px)' }}
-          whileInView={reduced ? { opacity: 1 } : { clipPath: 'inset(0% 0% 0% 0% round 24px)' }}
-          viewport={{ once: true, margin: '-10%' }}
-          transition={{ duration: 1.2, ease: EASE_OUT }}
-          className="relative aspect-[7/8] overflow-hidden rounded-[24px] bg-tint"
-        >
-          <motion.div className="absolute -inset-y-[10%] inset-x-0" style={{ y }}>
-            <Img
-              src="/images/about-technician.jpg"
-              alt="Technician testing server hard drives at a bright bench"
-              fit="cover"
-              className="h-full w-full"
-              fallback={
-                <div className="grid h-full w-full place-items-center bg-gradient-to-br from-tint via-soft to-white">
-                  <div className="grid w-[70%] grid-cols-2 gap-4">
-                    {(['drive', 'ram', 'raid', 'switch'] as const).map((k) => (
-                      <div key={k} className="aspect-square rounded-2xl bg-white/80 p-3 shadow-sm"><HardwareArt kind={k} className="h-full w-full" /></div>
-                    ))}
+        <div ref={photoRef}>
+          <motion.div
+            initial={reduced ? { opacity: 0 } : { clipPath: 'inset(50% 50% 50% 50% round 220px)' }}
+            animate={photoSeen ? (reduced ? { opacity: 1 } : { clipPath: 'inset(0% 0% 0% 0% round 24px)' }) : undefined}
+            transition={{ duration: 1.2, ease: EASE_OUT }}
+            className="relative aspect-[7/8] overflow-hidden rounded-[24px] bg-tint"
+          >
+            <motion.div className="absolute -inset-y-[10%] inset-x-0" style={{ y }}>
+              <Img
+                src="/images/about-technician.jpg"
+                alt="Technician testing server hard drives at a bright bench"
+                fit="cover"
+                className="h-full w-full"
+                fallback={
+                  <div className="grid h-full w-full place-items-center bg-gradient-to-br from-tint via-soft to-white">
+                    <div className="grid w-[70%] grid-cols-2 gap-4">
+                      {(['drive', 'ram', 'raid', 'switch'] as const).map((k) => (
+                        <div key={k} className="aspect-square rounded-2xl bg-white/80 p-3 shadow-sm"><HardwareArt kind={k} className="h-full w-full" /></div>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              }
-            />
+                }
+              />
+            </motion.div>
           </motion.div>
-        </motion.div>
+        </div>
 
         <div>
           <Reveal><p className="eyebrow mb-3">About Cyberlink Technology</p></Reveal>

@@ -2,6 +2,7 @@ import { BASE } from '../data/links';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { PRODUCTS, type SoftwareProduct } from '../data/software';
 import { LiquidButton } from './LiquidButton';
+import { Linked } from './ProductLinks';
 
 /* ─────────────────────────────────────────────────────────
    Scroll project index
@@ -46,9 +47,9 @@ const demoUrl = (p: SoftwareProduct) =>
 
 function Visual({ p }: { p: SoftwareProduct }) {
   return (
-    <div className="pi-frame">
+    <a className="pi-frame" href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`Visit the ${p.name} website`}>
       <img src={IMAGES[p.id]} alt={`${p.name} product preview`} loading="lazy" decoding="async" draggable={false} />
-    </div>
+    </a>
   );
 }
 
@@ -56,11 +57,11 @@ function Caption({ p, i }: { p: SoftwareProduct; i: number }) {
   return (
     <>
       <span className="pi-eyebrow">{String(i + 1).padStart(2, '0')} / {String(N).padStart(2, '0')} · {p.builtFor}</span>
-      <h3 className="pi-tagline">{p.tagline}</h3>
-      <p className="pi-desc">{p.description}</p>
-      {p.stack.length > 0 && (
-        <div className="pi-stack">{p.stack.map(s => <span key={s}>{s}</span>)}</div>
-      )}
+      <h3 className="pi-tagline"><Linked text={p.tagline} /></h3>
+      <p className="pi-desc"><Linked text={p.description} /></p>
+      <a className="pi-site" href={p.href} target="_blank" rel="noopener noreferrer">
+        Visit {new URL(p.href).host} <span aria-hidden="true">↗</span>
+      </a>
       <div className="pi-cta">
         <LiquidButton href={demoUrl(p)} target="_blank" rel="noopener noreferrer" variant="primary" size="sm" dir="up-right">Request a demo</LiquidButton>
         <LiquidButton href={BASE + p.showcasePath} target="_blank" rel="noopener noreferrer" variant="secondary" size="sm">View showcase</LiquidButton>
@@ -75,7 +76,7 @@ function StaticIndex() {
     <div className="pi-static">
       {PRODUCTS.map((p, i) => (
         <article key={p.id} className="pi-static-item">
-          <h3 className="pi-static-name">{p.name}</h3>
+          <h3 className="pi-static-name"><a href={p.href} target="_blank" rel="noopener noreferrer">{p.name}</a></h3>
           <Visual p={p} />
           <div className="pi-static-cap"><Caption p={p} i={i} /></div>
         </article>
@@ -89,7 +90,7 @@ function ScrollIndex() {
   const stageRef = useRef<HTMLDivElement>(null);
   const namesRef = useRef<HTMLDivElement>(null);
   const leftRef = useRef<HTMLDivElement>(null);
-  const nameEls = useRef<(HTMLButtonElement | null)[]>([]);
+  const nameEls = useRef<(HTMLAnchorElement | null)[]>([]);
   const cardEls = useRef<(HTMLDivElement | null)[]>([]);
   const capEls = useRef<(HTMLDivElement | null)[]>([]);
   const [active, setActive] = useState(-1);
@@ -146,6 +147,9 @@ function ScrollIndex() {
         const y = (dist >= 0 ? 1 : -1) * (1 - r) * mh * (dist >= 0 ? 0.6 : 0.45);
         card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${(0.9 + 0.1 * r).toFixed(4)})`;
         card.style.opacity = r.toFixed(3);
+        // an unseen card must not catch clicks meant for the caption under it
+        card.style.visibility = r > 0.01 ? 'visible' : 'hidden';
+        card.style.pointerEvents = r > 0.9 ? 'auto' : 'none';
       }
       const cap = capEls.current[i];
       if (cap) {
@@ -252,29 +256,21 @@ function ScrollIndex() {
     capEls.current.forEach((el, i) => { if (el) el.inert = i !== active; });
   }, [active]);
 
-  const jump = (i: number) => {
-    const wrap = wrapRef.current;
-    if (!wrap) return;
-    const top = wrap.getBoundingClientRect().top + window.scrollY + (i + 1) * g.current.unit + 2;
-    window.scrollTo({ top, behavior: 'smooth' });
-  };
-
   return (
     <div className="pi-wrap" ref={wrapRef}>
       <div className="pi-stage" ref={stageRef} aria-label="Our software products">
-        <div className="pi-names" ref={namesRef} role="tablist" aria-label="Choose a product">
+        <div className="pi-names" ref={namesRef}>
           {PRODUCTS.map((p, i) => (
-            <button
+            <a
               key={p.id}
               ref={el => { nameEls.current[i] = el; }}
-              type="button"
-              role="tab"
-              aria-selected={active === i}
               className="pi-name"
-              onClick={() => jump(i)}
+              href={p.href}
+              target="_blank"
+              rel="noopener noreferrer"
             >
               {p.name}<sup>{String(i + 1).padStart(2, '0')}</sup>
-            </button>
+            </a>
           ))}
         </div>
 
@@ -317,7 +313,7 @@ export default function ProjectIndex() {
           position: absolute; left: 0; top: 0;
           margin: 0; padding: 0; border: 0; background: none;
           font: inherit; font-weight: 700; line-height: 1; letter-spacing: -0.045em;
-          white-space: nowrap; color: var(--text-primary);
+          white-space: nowrap; color: var(--text-primary); text-decoration: none;
           cursor: pointer; pointer-events: auto;
           transform-origin: 50% 50%; will-change: transform, opacity, color;
         }
@@ -334,6 +330,8 @@ export default function ProjectIndex() {
           background: var(--surface-white); border: 1px solid var(--border);
           border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-lg);
         }
+        a.pi-frame { cursor: pointer; }
+        .pi-static-name a { color: inherit; text-decoration: none; }
         .pi-frame img { flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: top left; display: block; }
 
         .pi-cap {
@@ -342,8 +340,8 @@ export default function ProjectIndex() {
         .pi-eyebrow { display: block; font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
         .pi-tagline { font-family: var(--font); font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--text-primary); margin: 0 0 8px; }
         .pi-desc { font-size: 14px; line-height: 1.6; color: var(--text-secondary); margin: 0 0 12px; max-width: 56ch; }
-        .pi-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-        .pi-stack span { font-family: var(--mono); font-size: 12px; color: var(--text-secondary); background: var(--surface-white); border: 1px solid var(--border); border-radius: var(--r-full); padding: 4px 10px; }
+        .pi-site { display: inline-block; font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--blue); text-decoration: none; padding: 4px 0; margin-bottom: 10px; }
+        .pi-site:hover { text-decoration: underline; text-underline-offset: 3px; }
         .pi-cta { display: flex; flex-wrap: wrap; gap: 10px; }
 
         .pi-hint {
@@ -360,7 +358,7 @@ export default function ProjectIndex() {
           .pi-eyebrow { font-size: 11px; margin-bottom: 6px; }
           .pi-frame { border-radius: 14px; }
           .pi-hint { display: none; }
-          .pi-stack { display: none; }
+          .pi-site { font-size: 12px; margin-bottom: 6px; }
         }
 
         /* reduced motion: a plain list */

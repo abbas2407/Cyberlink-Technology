@@ -24,8 +24,8 @@ const organization = {
   email: 'sales@cyberlinktechno.com',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: '411 Panchsheela Towers, Parklane',
-    addressLocality: 'Hyderabad',
+    streetAddress: '411 4th Floor, Panchasheela Towers, Park Ln, Kalasiguda',
+    addressLocality: 'Secunderabad',
     addressRegion: 'Telangana',
     postalCode: '500003',
     addressCountry: 'IN',

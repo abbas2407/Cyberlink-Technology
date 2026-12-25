@@ -659,3 +659,7 @@ html.drawer-open .push-page, html.drawer-open .push-fixed { translate: 0 var(--d
   from { clip-path: inset(40% 42% 40% 42% round 18px); }
   to { clip-path: inset(0 0 0 0 round 0); }
 }
+
+/* product name links: same colour as the text around them, lightly underlined */
+.plink { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
+.plink:hover { color: var(--blue); text-decoration-color: currentColor; }

@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 
 import cyberlinkLogo from '../images/cyberlink-logo.png';
-import { BASE, GATEWAY_URL, HARDWARE_URL } from '../data/links';
+import { GATEWAY_URL, HARDWARE_URL } from '../data/links';
 import { usePushDrawer } from './usePushDrawer';
 import { LiquidButton } from './LiquidButton';
+import { siteOf } from './ProductLinks';
 
 interface NavLink {
   label: string;
@@ -140,14 +141,16 @@ export default function Nav() {
                 </span>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
                   {[
-                    { name: 'FieldPrime', path: '/products/fieldprime', cat: 'Fleet GPS' },
-                    { name: 'CyberlinkHR', path: '/products/cyberlinkhr', cat: 'Payroll' },
-                    { name: 'HotelWifi', path: '/products/hotelwifi', cat: 'Hotspot' },
-                    { name: 'AgentPro', path: '/products/agentpro', cat: 'CRM Desk' },
+                    { name: 'FieldPrime', id: 'fieldprime' as const, cat: 'Fleet GPS' },
+                    { name: 'CyberlinkHR', id: 'cyberlinkhr' as const, cat: 'Payroll' },
+                    { name: 'HotelWifi', id: 'hotelwifi' as const, cat: 'Hotspot' },
+                    { name: 'AgentPro', id: 'agentpro' as const, cat: 'CRM Desk' },
                   ].map(p => (
                     <a
                       key={p.name}
-                      href={BASE + p.path}
+                      href={siteOf(p.id)}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       onClick={() => setMobileOpen(false)}
                       style={{
                         padding: '10px 12px', borderRadius: '10px',

@@ -1,7 +1,7 @@
-import { BASE } from '../data/links';
 import { useEffect, useRef, useState } from 'react';
 import cyberlinkLogo from '../images/cyberlink-logo.png';
 import { LiquidButton } from './LiquidButton';
+import { Linked, siteOf } from './ProductLinks';
 
 /* ─────────────────────────────────────────────────────────
    Hero wheel
@@ -22,13 +22,13 @@ interface Segment {
 
 // products and solutions alternate, so the two tints alternate round the ring
 const SEGMENTS: Segment[] = [
-  { label: 'FieldPrime', title: 'FieldPrime', kind: 'Product', text: 'GPS attendance, live route tracking, task dispatch and payroll.', href: `${BASE}/products/fieldprime` },
+  { label: 'FieldPrime', title: 'FieldPrime', kind: 'Product', text: 'GPS attendance, live route tracking, task dispatch and payroll.', href: siteOf('fieldprime') },
   { label: 'Web apps', title: 'Custom web apps', kind: 'Solution', text: 'Web apps, internal tools and dashboards built around your workflow.', href: '#what-we-do' },
-  { label: 'CyberlinkHR', title: 'CyberlinkHR', kind: 'Product', text: 'Multi-tenant HRMS with attendance, payroll and statutory forms.', href: `${BASE}/products/cyberlinkhr` },
+  { label: 'CyberlinkHR', title: 'CyberlinkHR', kind: 'Product', text: 'Multi-tenant HRMS with attendance, payroll and statutory forms.', href: siteOf('cyberlinkhr') },
   { label: 'Mobile apps', title: 'Mobile apps', kind: 'Solution', text: 'Android apps that work with your web platform.', href: '#what-we-do' },
-  { label: 'AgentPro', title: 'AgentPro', kind: 'Product', text: 'Finds leads, writes emails, follows up and sorts the replies.', href: `${BASE}/products/agentpro` },
+  { label: 'AgentPro', title: 'AgentPro', kind: 'Product', text: 'Finds leads, writes emails, follows up and sorts the replies.', href: siteOf('agentpro') },
   { label: 'SaaS', title: 'Multi-tenant SaaS', kind: 'Solution', text: 'One platform for many customers, with role-based access.', href: '#what-we-do' },
-  { label: 'HotelWifi', title: 'HotelWifi', kind: 'Product', text: 'Guest WiFi platform for hotels.', href: `${BASE}/products/hotelwifi` },
+  { label: 'HotelWifi', title: 'HotelWifi', kind: 'Product', text: 'Guest WiFi platform for hotels.', href: siteOf('hotelwifi') },
   { label: 'Automation', title: 'Automation and AI', kind: 'Solution', text: 'Workflow automation, API integrations and AI that sorts and alerts.', href: '#what-we-do' },
 ];
 
@@ -115,6 +115,11 @@ export default function HeroWheel() {
   // a tap keeps its segment for a few seconds, then the wheel carries on
   const timer = useRef(0);
   useEffect(() => () => window.clearTimeout(timer.current), []);
+  /** A product already on show opens its website on the next click. */
+  const wasShown = useRef(false);
+  const openSite = (s: Segment) => {
+    if (s.kind === 'Product') window.open(s.href, '_blank', 'noopener,noreferrer');
+  };
   const tap = (i: number) => {
     setPicked(i);
     window.clearTimeout(timer.current);
@@ -142,10 +147,11 @@ export default function HeroWheel() {
                     aria-label={`${s.title}. ${s.text}`}
                     aria-pressed={active === i}
                     onPointerEnter={e => { if (e.pointerType === 'mouse') { window.clearTimeout(timer.current); setPicked(i); } }}
-                    onClick={() => tap(i)}
+                    onPointerDown={() => { wasShown.current = pickedRef.current === i; }}
+                    onClick={() => { if (wasShown.current) openSite(s); tap(i); }}
                     onFocus={() => { window.clearTimeout(timer.current); setPicked(i); }}
                     onBlur={() => setPicked(null)}
-                    onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setPicked(i); } }}
+                    onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (picked === i) openSite(s); setPicked(i); } }}
                   >
                     <path d={sector(mid - STEP / 2 + 1.2, mid + STEP / 2 - 1.2)} />
                     <text
@@ -175,10 +181,16 @@ export default function HeroWheel() {
       <div className="hw-caption">
         <div className="hw-caption-body" key={active}>
           <span className="hw-kind">{current.kind}</span>
-          <p><strong>{current.title}.</strong> {current.text}</p>
+          <p><strong><Linked text={current.title} />.</strong> <Linked text={current.text} /></p>
         </div>
-        <LiquidButton href={current.href} variant="secondary" size="sm" dir={current.href.startsWith('#') ? 'down' : 'right'}>
-          {current.kind === 'Product' ? 'View product' : 'What we do'}
+        <LiquidButton
+          href={current.href}
+          {...(current.kind === 'Product' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          variant="secondary"
+          size="sm"
+          dir={current.kind === 'Product' ? 'up-right' : 'down'}
+        >
+          {current.kind === 'Product' ? 'Visit website' : 'What we do'}
         </LiquidButton>
       </div>
 

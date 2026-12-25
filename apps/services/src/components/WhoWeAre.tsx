@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { LiquidButton } from './LiquidButton';
+import { Linked, siteOf } from './ProductLinks';
 
 const INFO_CARDS = [
   {
@@ -10,8 +11,8 @@ const INFO_CARDS = [
       </svg>
     ),
     label: 'LOCATION',
-    title: 'Hyderabad, Telangana',
-    sub: 'Panchseela Towers, Kalasiguda',
+    title: 'Secunderabad, Telangana',
+    sub: '411 4th Floor, Panchasheela Towers, Park Ln, Kalasiguda 500003',
   },
   {
     icon: (
@@ -259,6 +260,14 @@ export default function WhoWeAre() {
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                 {WHAT_WE_BUILD.map((chip) => {
                   const isActive = chip === activeChip;
+                  // the chip that names a product goes to its website
+                  if (chip === 'HRMS and payroll') {
+                    return (
+                      <a key={chip} className="wwa-chip wwa-chip-link" href={siteOf('cyberlinkhr')} target="_blank" rel="noopener noreferrer">
+                        {chip} <span aria-hidden="true">↗</span>
+                      </a>
+                    );
+                  }
                   return (
                     <button
                       key={chip}
@@ -310,6 +319,12 @@ export default function WhoWeAre() {
             gap: 40px !important;
           }
         }
+        .wwa-chip-link {
+          font-family: var(--font); font-size: 14px; line-height: 1.4; color: var(--text-secondary); text-decoration: none;
+          border: 1.5px solid var(--border); border-radius: var(--r-full); padding: 5px 14px;
+          display: inline-flex; align-items: center; gap: 4px;
+        }
+        .wwa-chip-link:hover { color: var(--text-primary); border-color: var(--text-primary); }
         @media (pointer: coarse) {
           .wwa-chip { min-height: 44px; }
         }
@@ -319,7 +334,7 @@ export default function WhoWeAre() {
             gap: 10px !important;
           }
         }
-        @media (max-width: 360px) {
+        @media (max-width: 480px) {
           .info-cards-grid {
             grid-template-columns: 1fr !important;
           }
@@ -402,7 +417,7 @@ function InfoCard({
           lineHeight: 1.4,
         }}
       >
-        {card.sub}
+        <Linked text={card.sub} />
       </span>
     </div>
   );

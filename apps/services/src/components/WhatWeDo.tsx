@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Linked } from './ProductLinks';
 
 const icons = {
   web: (
@@ -172,7 +173,7 @@ function CapabilityCard({ card }: { card: Card }) {
           display: 'flex', alignItems: 'center', justifyContent: 'space-between',
           zIndex: 1,
         }}>
-          <span>{card.footer}</span>
+          <span><Linked text={card.footer} /></span>
           <span style={{
             opacity: hovered ? 1 : 0,
             transform: hovered ? 'translateX(0)' : 'translateX(-6px)',

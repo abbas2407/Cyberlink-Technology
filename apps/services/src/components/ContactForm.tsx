@@ -280,8 +280,8 @@ export default function ContactForm() {
                 </div>
               </InfoItem>
               <InfoItem icon={<MapPinIcon />} label="Location">
-                Panchseela Towers, Kalasiguda<br />
-                Hyderabad, Secunderabad<br />
+                411 4th Floor, Panchasheela Towers, Park Ln<br />
+                Kalasiguda, Secunderabad<br />
                 Telangana 500003
                 <div style={{ fontFamily: 'var(--mono)', fontSize: '11px', color: 'rgba(255,255,255,0.4)', marginTop: '4px' }}>Pan-India · International</div>
               </InfoItem>

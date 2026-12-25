@@ -6,7 +6,7 @@ export const PHONE = '+91 93914 40440'
 export const PHONE_ALT = '+91 93964 40440'
 export const EMAILS = ['ali@serverparts.in', 'sales@cyberlinktechno.com']
 export const QUOTE_EMAIL = 'sales@cyberlinktechno.com'
-export const ADDRESS = '411 Panchsheela Towers, Parklane, Hyderabad 500003'
+export const ADDRESS = '411 4th Floor, Panchasheela Towers, Park Ln, Kalasiguda, Secunderabad, Telangana 500003'
 
 /** Teardown stage hotspots. Positions are % of the stage image. */
 export const hotspots: Hotspot[] = [

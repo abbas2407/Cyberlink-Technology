@@ -30,13 +30,12 @@ No verification HTML file was created: its name and content must come from Searc
 | Field | Value |
 |---|---|
 | Name | Cyberlink Technology |
-| Address | 411 Panchsheela Towers, Parklane, Hyderabad 500003 (**confirm**, see below) |
+| Address | 411 4th Floor, Panchasheela Towers, Park Ln, Kalasiguda, Secunderabad, Telangana 500003 |
 | Phone | +91 93914 40440, +91 93964 40440 |
 | Email | sales@cyberlinktechno.com |
 | Website | https://www.cyberlinktechno.com |
 
-The Software contact section says "Panchseela Towers, Kalasiguda, Secunderabad". Pick one spelling and one
-address, then use it on the site, in `scripts/seo.mjs` and in every listing.
+Use this address exactly, on the site, in `scripts/seo.mjs` and in every listing.
 
 ### Listings (in this order)
 

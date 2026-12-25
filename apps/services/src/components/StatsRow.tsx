@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Linked } from './ProductLinks';
 
 const STATS = [
   {
@@ -107,7 +108,7 @@ function StatItem({ n, suffix, label, icon, go, idx }: {
         color: 'var(--text-muted)', textTransform: 'uppercase',
         letterSpacing: '0.08em',
       }}>
-        {label}
+        <Linked text={label} />
       </div>
     </div>
   );

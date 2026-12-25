@@ -2,6 +2,7 @@
 import { LiquidButton } from '../../../components/LiquidButton';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { ProductLink } from '../../../components/ProductLinks';
 
 /* ─────────────────────────────────────────────────────────────
    DATA DEFINITIONS & SLIDES CONFIGURATION
@@ -234,7 +235,7 @@ export default function CyberlinkHRPage() {
                 }} />
                 <span style={{ position: 'relative', width: '8px', height: '8px', borderRadius: '9999px', background: '#2563eb' }} />
               </span>
-              <span>CyberlinkHR · The People Platform</span>
+              <span><ProductLink id="cyberlinkhr">CyberlinkHR · The People Platform</ProductLink></span>
             </div>
 
             {/* H1 Headline */}

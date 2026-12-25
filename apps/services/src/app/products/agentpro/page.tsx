@@ -2,6 +2,7 @@
 import { LiquidButton } from '../../../components/LiquidButton';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { ProductLink } from '../../../components/ProductLinks';
 
 /* ─────────────────────────────────────────────────────────────
    AGENTPRO SHOWCASE — DATA DEFINITIONS & SLIDES CONFIGURATION
@@ -347,7 +348,7 @@ export default function AgentProPage() {
                 borderRadius: '50%',
                 background: '#4f46e5',
               }} className="ap-dot-pulse" />
-              <span>AgentPro.ai · AI Marketing Automation Platform</span>
+              <span><ProductLink id="agentpro">AgentPro.ai · AI Marketing Automation Platform</ProductLink></span>
             </div>
 
             {/* H1 Headline */}

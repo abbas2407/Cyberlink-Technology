@@ -2,6 +2,7 @@
 import { LiquidButton } from '../../../components/LiquidButton';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { ProductLink } from '../../../components/ProductLinks';
 
 /* ─────────────────────────────────────────────────────────────
    DATA DEFINITIONS & SLIDES CONFIGURATION
@@ -358,7 +359,7 @@ export default function HotelWifiPage() {
                 borderRadius: '50%',
                 background: '#2563eb',
               }} className="hw-dot-pulse" />
-              <span>HotelWifi.in · Guest WiFi Management Platform</span>
+              <span><ProductLink id="hotelwifi">HotelWifi.in · Guest WiFi Management Platform</ProductLink></span>
             </div>
 
             {/* H1 Headline */}

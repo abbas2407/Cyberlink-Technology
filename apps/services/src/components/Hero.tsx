@@ -1,10 +1,16 @@
 import HeroWheel from './HeroWheel';
+import { ProductLink } from './ProductLinks';
 import { LiquidButton } from './LiquidButton';
 
 const DEMO_URL =
   'https://wa.me/919391440440?text=Hello!%20I%20visited%20your%20Cyberlink%20website%20and%20would%20like%20to%20book%20a%20free%20software%20demo.';
 
-const AREAS = ['Field teams', 'HR', 'AI outreach', 'Hotel WiFi'];
+const AREAS = [
+  { label: 'Field teams', id: 'fieldprime' },
+  { label: 'HR', id: 'cyberlinkhr' },
+  { label: 'AI outreach', id: 'agentpro' },
+  { label: 'Hotel WiFi', id: 'hotelwifi' },
+] as const;
 
 export default function Hero() {
   return (
@@ -29,7 +35,7 @@ export default function Hero() {
             </LiquidButton>
           </div>
           <ul className="hero-areas">
-            {AREAS.map(a => <li key={a}>{a}</li>)}
+            {AREAS.map(a => <li key={a.id}><ProductLink id={a.id}>{a.label}</ProductLink></li>)}
           </ul>
         </div>
 
